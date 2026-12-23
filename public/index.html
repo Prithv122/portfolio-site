@@ -26,12 +26,16 @@
   </script>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#projects">Skip to all projects</a>
 
   <div class="wrap">
     <header class="site-header">
-      <p class="name">Prithvi M</p>
+      <a class="name" href="#top">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sr">Prithvi M</span>
+        <span class="letters" aria-hidden="true"><span style="--i: 0">P</span><span style="--i: 1">r</span><span style="--i: 2">i</span><span style="--i: 3">t</span><span style="--i: 4">h</span><span style="--i: 5">v</span><span style="--i: 6">i</span> <span style="--i: 8">M</span></span>
+      </a>
       <nav aria-label="Main">
         <ul>
           <li class="on-page"><a href="#projects">All projects</a></li>
@@ -45,59 +49,117 @@
     <main>
       <div class="tiles">
         <div class="tile wide intro">
-          <h1>I build data and AI projects, then test whether they really work.</h1>
+          <h1><span class="marker">I build data and AI projects, then test whether they really work.</span></h1>
           <p>
             44 finished projects in data science, AI engineering, data engineering and analytics.
             Each one shows what I measured, including when the idea failed.
           </p>
           <div class="actions">
             <a class="main" href="#projects">See all 44 projects</a>
-            <a href="https://www.linkedin.com/in/sai-mani-prithvi-raj-madhamsetty-b11ab8214/">Message me on LinkedIn</a>
+            <a class="hello" href="https://www.linkedin.com/in/sai-mani-prithvi-raj-madhamsetty-b11ab8214/">Message me on LinkedIn</a>
           </div>
         </div>
 
         <article class="tile wide map">
-          <picture>
-            <source type="image/avif" srcset="img/map-760.avif 760w, img/map-1100.avif 1100w" sizes="(max-width: 62rem) 96vw, 36rem" />
-            <img src="img/map-1100.webp" width="1100" height="1021" fetchpriority="high"
-              alt="Street map of central Bengaluru. Most streets are blue, a short walk from care. A few areas are orange, 20 minutes or more away." />
-          </picture>
-          <div class="map-text">
-            <h2>How long is the walk to a hospital or clinic?</h2>
-            <p class="key">0 to 20 minutes or more, central Bengaluru</p>
-            <p>geo-graph. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
-            <p class="links">
-              <a href="https://github.com/Prithv122/geo-graph">Code<span class="sr"> for geo-graph</span></a>
-            </p>
+          <div class="face">
+            <picture>
+              <source type="image/avif" srcset="img/map-760.avif 760w, img/map-1100.avif 1100w" sizes="(max-width: 62rem) 96vw, 36rem" />
+              <img src="img/map-1100.webp" width="1100" height="1021" fetchpriority="high"
+                alt="Street map of central Bengaluru. Most streets are blue, a short walk from care. A few areas are orange, 20 minutes or more away." />
+            </picture>
+            <div class="map-text">
+              <h2>How long is the walk to a hospital or clinic?</h2>
+              <p class="key">0 to 20 minutes or more, central Bengaluru</p>
+              <p>geo-graph. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/geo-graph">Code<span class="sr"> for geo-graph</span></a>
+                <button class="turn" type="button" hidden>More results<span class="sr"> from geo-graph</span></button>
+              </p>
+            </div>
+          </div>
+          <div class="face back" hidden>
+            <p class="project">geo-graph: what I found</p>
+            <p class="chart-title">Residents within a 10-minute walk</p>
+            <dl class="hbars">
+              <div style="--w: 99.3%"><dt>Circle on a map</dt><dd>99.30%</dd></div>
+              <div style="--w: 89.4%"><dt>Real streets</dt><dd>89.41%</dd></div>
+            </dl>
+            <ul class="found">
+              <li>A circle on a map counts almost everyone as close to care. The streets say otherwise.</li>
+              <li>At 15 minutes the gap shrinks to 2.91 points, less than the 5 I predicted.</li>
+              <li>30,821 residents are counted as served when their walk is longer.</li>
+              <li>The error sits in a few places: 7 of 27 zones have a gap above 7 points.</li>
+              <li>One city centre, and not yet checked against an independent router.</li>
+            </ul>
+            <button class="turn" type="button">Back<span class="sr"> to the front of geo-graph</span></button>
           </div>
         </article>
 
         <article class="tile science">
-          <p class="project" aria-hidden="true">ab-testing-kit</p>
-          <h2><span class="sr">ab-testing-kit: </span><span class="number">24.7%</span> false alarms, not the 5% promised</h2>
-          <p>What simulated A/B tests give you if you check 20 times and stop at the first win.</p>
-          <p class="links">
-            <a href="https://github.com/Prithv122/ab-testing-kit">Code<span class="sr"> for ab-testing-kit</span></a>
-          </p>
+          <div class="face">
+            <p class="project" aria-hidden="true">ab-testing-kit</p>
+            <h2><span class="sr">ab-testing-kit: </span><span class="number">24.7%</span> false alarms, not the 5% promised</h2>
+            <p>What simulated A/B tests give you if you check 20 times and stop at the first win.</p>
+            <div class="cols" role="img" aria-label="False alarms rise from 5.0% with 1 look to 24.7% with 20 looks"><span style="--h: 20.1%"></span><span style="--h: 33.9%"></span><span style="--h: 43.6%"></span><span style="--h: 56.8%"></span><span style="--h: 77.5%"></span><span class="hi" style="--h: 100.0%"></span></div>
+            <p class="ends" aria-hidden="true"><span>1 look</span><span>20 looks</span></p>
+            <p class="links">
+              <a href="https://github.com/Prithv122/ab-testing-kit">Code<span class="sr"> for ab-testing-kit</span></a>
+              <button class="turn" type="button" hidden>More results<span class="sr"> from ab-testing-kit</span></button>
+            </p>
+          </div>
+          <div class="face back" hidden>
+            <p class="project">ab-testing-kit: what I found</p>
+            <ul class="found">
+              <li>Checking only twice already raises false alarms to 8.4%.</li>
+              <li>When there is a real effect, 20 looks overstated it by 68%.</li>
+              <li>The fix is to share out the 5% across the looks before starting. The total then stays at 5%.</li>
+              <li>Each setting ran 20,000 simulated tests.</li>
+            </ul>
+            <button class="turn" type="button">Back<span class="sr"> to the front of ab-testing-kit</span></button>
+          </div>
         </article>
 
         <article class="tile ai">
-          <p class="project" aria-hidden="true">doc-intelligence</p>
-          <h2><span class="sr">doc-intelligence: </span><span class="number">0</span> leaks in 8,832 searches</h2>
-          <p>Search over scanned documents that hides pages a user may not read. Tested with synthetic users.</p>
-          <p class="links">
-            <a href="https://github.com/Prithv122/doc-intelligence">Code<span class="sr"> for doc-intelligence</span></a>
-          </p>
+          <div class="face">
+            <p class="project" aria-hidden="true">doc-intelligence</p>
+            <h2><span class="sr">doc-intelligence: </span><span class="number">0</span> leaks in 8,832 searches</h2>
+            <p>Search over scanned documents that hides pages a user may not read. Tested with synthetic users.</p>
+            <p class="chart-title">Right page in the top 5</p>
+            <div class="cols" role="img" aria-label="Share of questions with the right page in the top five: 73.9% on the original pages, falling to 23.9% on heavily damaged scans"><span class="hi" style="--h: 100.0%"></span><span style="--h: 93.9%"></span><span style="--h: 93.0%"></span><span style="--h: 62.7%"></span><span style="--h: 32.3%"></span></div>
+            <p class="ends" aria-hidden="true"><span>Original: 74%</span><span>Bad scan: 24%</span></p>
+            <p class="links">
+              <a href="https://github.com/Prithv122/doc-intelligence">Code<span class="sr"> for doc-intelligence</span></a>
+              <button class="turn" type="button" hidden>More results<span class="sr"> from doc-intelligence</span></button>
+            </p>
+          </div>
+          <div class="face back" hidden>
+            <p class="project">doc-intelligence: what I found</p>
+            <dl class="hbars">
+              <div style="--w: 73.9%"><dt>Original</dt><dd>0.739</dd></div>
+              <div style="--w: 69.4%"><dt>Clean scan</dt><dd>0.694</dd></div>
+              <div style="--w: 68.7%"><dt>Light</dt><dd>0.687</dd></div>
+              <div style="--w: 46.3%"><dt>Medium</dt><dd>0.463</dd></div>
+              <div style="--w: 23.9%"><dt>Heavy</dt><dd>0.239</dd></div>
+            </dl>
+            <ul class="found">
+              <li>The share of questions with the right page in the top 5 falls as simulated scan damage grows.</li>
+              <li>Most of the loss comes from misread characters.</li>
+              <li>Two of my three guesses about the cause were wrong.</li>
+            </ul>
+            <button class="turn" type="button">Back<span class="sr"> to the front of doc-intelligence</span></button>
+          </div>
         </article>
 
         <article class="tile wide">
-          <p class="project" aria-hidden="true">cohort-funnel</p>
-          <h2><span class="sr">cohort-funnel: </span>The naive funnel overstates conversion 2.3 times</h2>
-          <table class="funnel">
-            <thead>
-              <tr><th scope="col">Synthetic data</th><td class="bar-cell"></td><th scope="col" class="in-order">In order</th><th scope="col" class="naive">Naive</th></tr>
-            </thead>
-            <tbody>
+          <div class="face">
+            <p class="project" aria-hidden="true">cohort-funnel</p>
+            <h2><span class="sr">cohort-funnel: </span>The naive funnel overstates conversion 2.3 times</h2>
+            <p>It counts people who skipped a step. Counted in order, 2.71% subscribe, not 6.17%.</p>
+            <table class="funnel">
+              <thead>
+                <tr><th scope="col">Synthetic data</th><td class="bar-cell"></td><th scope="col" class="in-order">In order</th><th scope="col" class="naive">Naive</th></tr>
+              </thead>
+              <tbody>
               <tr>
                 <th scope="row">Sign up</th>
                 <td class="bar-cell"><span class="bar" style="--naive: 100.0%; --share: 100.0%"></span></td>
@@ -128,45 +190,115 @@
                 <td>112</td>
                 <td>255</td>
               </tr>
-            </tbody>
-          </table>
-          <p class="links">
-            <a href="https://cohort-funnel-3msbfxga23gaevkbhy9haa.streamlit.app">Live demo<span class="sr"> of cohort-funnel</span></a>
-            <a href="https://github.com/Prithv122/cohort-funnel">Code<span class="sr"> for cohort-funnel</span></a>
-          </p>
+              </tbody>
+            </table>
+            <p class="links">
+              <a href="https://cohort-funnel-3msbfxga23gaevkbhy9haa.streamlit.app">Live demo<span class="sr"> of cohort-funnel</span></a>
+              <a href="https://github.com/Prithv122/cohort-funnel">Code<span class="sr"> for cohort-funnel</span></a>
+              <button class="turn" type="button" hidden>More results<span class="sr"> from cohort-funnel</span></button>
+            </p>
+          </div>
+          <div class="face back" hidden>
+            <p class="project">cohort-funnel: what I found</p>
+            <dl class="hbars">
+              <div style="--w: 82.2%"><dt>Referral</dt><dd>32.9%</dd></div>
+              <div style="--w: 54.5%"><dt>Organic</dt><dd>21.8%</dd></div>
+              <div style="--w: 40.2%"><dt>Paid search</dt><dd>16.1%</dd></div>
+              <div style="--w: 38.5%"><dt>Social</dt><dd>15.4%</dd></div>
+            </dl>
+            <ul class="found">
+              <li>Share of each channel that came back one week after signing up.</li>
+              <li>A campaign tripled signups, and week-1 retention dropped from 20.0% to 18.2%.</li>
+              <li>The product had not got worse. The campaign brought in more people from the channels that return least.</li>
+              <li>15,365 synthetic events from 4,132 users.</li>
+            </ul>
+            <button class="turn" type="button">Back<span class="sr"> to the front of cohort-funnel</span></button>
+          </div>
         </article>
 
         <article class="tile wide">
-          <p class="project" aria-hidden="true">production-rag</p>
-          <h2><span class="sr">production-rag: </span>Answers about technical docs, with links to the sources</h2>
-          <p>Reranking raised search quality (nDCG@10) from 0.602 to 0.662. Tuned fusion alone reached 0.658. The demo uses a free model, so an answer can take a few minutes.</p>
-          <p class="links">
-            <a href="https://production-rag-385330416945.asia-south1.run.app">Live demo<span class="sr"> of production-rag</span></a>
-            <a href="https://github.com/Prithv122/production-rag">Code<span class="sr"> for production-rag</span></a>
-          </p>
-          <div class="shot">
-            <img src="img/production-rag.webp" width="1072" height="306" loading="lazy" alt="An answer from the demo about dbt incremental models, with numbered links to its sources." />
+          <div class="face">
+            <p class="project" aria-hidden="true">production-rag</p>
+            <h2><span class="sr">production-rag: </span>Answers about technical docs, with links to the sources</h2>
+            <p>It searches 22,789 passages from the DuckDB, dbt and Dagster docs, answers with numbered sources, and refuses when it can’t find support.</p>
+            <p class="chart-title">Search quality on 184 test questions (nDCG@10)</p>
+            <dl class="hbars">
+              <div style="--w: 60.2%"><dt>Basic hybrid</dt><dd>0.602</dd></div>
+              <div style="--w: 65.8%"><dt>Tuned fusion</dt><dd>0.658</dd></div>
+              <div style="--w: 66.2%"><dt>Reranked</dt><dd>0.662</dd></div>
+            </dl>
+            <p class="links">
+              <a href="https://production-rag-385330416945.asia-south1.run.app">Live demo<span class="sr"> of production-rag</span></a>
+              <a href="https://github.com/Prithv122/production-rag">Code<span class="sr"> for production-rag</span></a>
+              <button class="turn" type="button" hidden>More results<span class="sr"> from production-rag</span></button>
+            </p>
+            <div class="shot">
+              <img src="img/production-rag.webp" width="1072" height="306" loading="lazy" alt="An answer from the demo about dbt incremental models, with numbered links to its sources." />
+            </div>
+          </div>
+          <div class="face back" hidden>
+            <p class="project">production-rag: what I found</p>
+            <ul class="found">
+              <li>Combining keyword and meaning search with tuned weights lifted search quality from 0.602 to 0.658.</li>
+              <li>Reranking adds 0.004 over tuned fusion and takes 87 times as long, so the demo leaves it off.</li>
+              <li>All 141 citation markers pointed to a real passage.</li>
+              <li>The demo runs on a free model, so an answer can take a few minutes.</li>
+            </ul>
+            <button class="turn" type="button">Back<span class="sr"> to the front of production-rag</span></button>
           </div>
         </article>
 
         <article class="tile analytics">
-          <p class="project" aria-hidden="true">scrollytelling</p>
-          <h2><span class="sr">scrollytelling: </span><span class="number">4.3x</span> growth in India’s solar generation</h2>
-          <p>From 2019 to 2025. One of three scrolling data stories with hand-built charts.</p>
-          <p class="links">
-            <a href="https://prithv122.github.io/scrollytelling/">Live demo<span class="sr"> of scrollytelling</span></a>
-            <a href="https://github.com/Prithv122/scrollytelling">Code<span class="sr"> for scrollytelling</span></a>
-          </p>
+          <div class="face">
+            <p class="project" aria-hidden="true">scrollytelling</p>
+            <h2><span class="sr">scrollytelling: </span><span class="number">4.3x</span> growth in India’s solar generation</h2>
+            <p>From 2019 to 2025, in terawatt-hours. One of three scrolling data stories.</p>
+            <div class="cols" role="img" aria-label="Solar generation each year, rising from 48 to 206 terawatt-hours"><span style="--h: 23.3%"></span><span style="--h: 30.6%"></span><span style="--h: 36.9%"></span><span style="--h: 51.5%"></span><span style="--h: 61.2%"></span><span style="--h: 74.3%"></span><span class="hi" style="--h: 100.0%"></span></div>
+            <p class="ends" aria-hidden="true"><span>48 in 2019</span><span>206 in 2025</span></p>
+            <p class="links">
+              <a href="https://prithv122.github.io/scrollytelling/">Live demo<span class="sr"> of scrollytelling</span></a>
+              <a href="https://github.com/Prithv122/scrollytelling">Code<span class="sr"> for scrollytelling</span></a>
+              <button class="turn" type="button" hidden>More results<span class="sr"> from scrollytelling</span></button>
+            </p>
+          </div>
+          <div class="face back" hidden>
+            <p class="project">scrollytelling: what I found</p>
+            <ul class="found">
+              <li>Coal still grew more: it supplied 58.3% of the added electricity, solar 32.3%.</li>
+              <li>Coal’s share fell from 72.4% to 68.7% while its output rose 28.6%.</li>
+              <li>Delhi’s winter air had 6.1 times the PM2.5 of its monsoon air, at one embassy monitor.</li>
+              <li>Every number on those pages is tested against the data.</li>
+            </ul>
+            <button class="turn" type="button">Back<span class="sr"> to the front of scrollytelling</span></button>
+          </div>
         </article>
 
         <article class="tile engineering">
-          <p class="project" aria-hidden="true">scd2-ingestion</p>
-          <h2><span class="sr">scd2-ingestion: </span><span class="number">500</span> random arrival orders, one identical history</h2>
-          <p>4,115 synthetic updates, late and shuffled, rebuilt the same records byte for byte.</p>
-          <p class="links">
-            <a href="https://github.com/Prithv122/scd2-ingestion">Code<span class="sr"> for scd2-ingestion</span></a>
-          </p>
+          <div class="face">
+            <p class="project" aria-hidden="true">scd2-ingestion</p>
+            <h2><span class="sr">scd2-ingestion: </span><span class="number">500</span> random arrival orders, one identical history</h2>
+            <p>4,115 synthetic updates, late and shuffled, rebuilt the same records byte for byte. My first version failed a test like this 50 times out of 50.</p>
+            <dl class="hbars">
+              <div style="--w: 100.0%"><dt>Updates in</dt><dd>4,115</dd></div>
+              <div style="--w: 85.5%"><dt>History rows out</dt><dd>3,519</dd></div>
+            </dl>
+            <p class="links">
+              <a href="https://github.com/Prithv122/scd2-ingestion">Code<span class="sr"> for scd2-ingestion</span></a>
+              <button class="turn" type="button" hidden>More results<span class="sr"> from scd2-ingestion</span></button>
+            </p>
+          </div>
+          <div class="face back" hidden>
+            <p class="project">scd2-ingestion: what I found</p>
+            <ul class="found">
+              <li>4,115 events became 3,519 history rows for 50 products.</li>
+              <li>Every product was withdrawn and relaunched at least once, 579 times in all.</li>
+              <li>The first merge edited old rows in place and lost a deletion when updates came late. I replaced it with a full rebuild from sorted events.</li>
+              <li>45 tests at 99% coverage.</li>
+            </ul>
+            <button class="turn" type="button">Back<span class="sr"> to the front of scd2-ingestion</span></button>
+          </div>
         </article>
+
       </div>
 
       <section class="all" aria-labelledby="projects">
@@ -183,41 +315,71 @@
         <section class="group" id="data-science" aria-labelledby="data-science-title">
           <h3 id="data-science-title">Data science</h3>
           <ul>
-            <li>
+            <li class="glass" data-preview="ab-testing-kit">
               <h4><a href="https://github.com/Prithv122/ab-testing-kit">ab-testing-kit</a></h4>
+              <p class="stat"><strong>24.7%</strong> false alarms after 20 looks, simulated</p>
               <p>Plans and analyses A/B tests, and measures every error rate by simulation.</p>
               <p class="result">In simulated tests, checking 20 times and stopping at the first win turned a 5% false-alarm rate into 24.7%.</p>
               <p class="tech">Python, experiment design, statistics</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/ab-testing-kit">Code<span class="sr"> for ab-testing-kit</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> ab-testing-kit</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="causal-uplift">
               <h4><a href="https://github.com/Prithv122/causal-uplift">causal-uplift</a></h4>
+              <p class="stat"><strong>0.877</strong> Qini score, against 0.480</p>
               <p>Finds which customers an offer really changes, with four learners I wrote myself.</p>
               <p class="result">On synthetic data with random offers, the X-learner scored 0.877 (Qini) against 0.480 for the usual response model. Two of three hypotheses were not supported.</p>
               <p class="tech">Causal inference, uplift modelling, LightGBM</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/causal-uplift">Code<span class="sr"> for causal-uplift</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> causal-uplift</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="hier-forecasting">
               <h4><a href="https://github.com/Prithv122/hier-forecasting">hier-forecasting</a></h4>
+              <p class="stat"><strong>9% worse</strong> national error after reconciling</p>
               <p>Tests whether making regional and national forecasts add up also makes them more accurate.</p>
               <p class="result">On one dataset, no: the national error got 9% worse and regions improved by under 1% (MinT-shrink, 12 origins).</p>
               <p class="tech">Forecasting, statsforecast, LightGBM</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/hier-forecasting">Code<span class="sr"> for hier-forecasting</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> hier-forecasting</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="fraud-calibrated">
               <h4><a href="https://github.com/Prithv122/fraud-calibrated">fraud-calibrated</a></h4>
+              <p class="stat"><strong>4.85%</strong> cheaper than one cut-off</p>
               <p>Predicts credit default and sets each customer&rsquo;s cut-off by expected cost.</p>
               <p class="result">Under assumed costs, 4.85% cheaper than the best single cut-off. Calibration error fell from 0.1600 to 0.0237.</p>
               <p class="tech">LightGBM, calibration, SHAP</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/fraud-calibrated">Code<span class="sr"> for fraud-calibrated</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> fraud-calibrated</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="recsys-ranking">
               <h4><a href="https://github.com/Prithv122/recsys-ranking">recsys-ranking</a></h4>
+              <p class="stat"><strong>5 of 15</strong> model comparisons reversed</p>
               <p>Compares six film recommenders, and a common shortcut for scoring them.</p>
               <p class="result">On one dataset, scoring with popularity-weighted samples changed the winner: 5 of 15 model comparisons strongly reversed.</p>
               <p class="tech">Recommender systems, ranking metrics, Streamlit</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/recsys-ranking">Code<span class="sr"> for recsys-ranking</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> recsys-ranking</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="mlops-pipeline">
               <h4><a href="https://github.com/Prithv122/mlops-pipeline">mlops-pipeline</a></h4>
+              <p class="stat"><strong>1 in 200</strong> clean windows gave a false incident</p>
               <p>Trains, serves and monitors a credit model, then ranks which column most likely broke.</p>
               <p class="result">On synthetic faults it beat the simple baseline by 0.050 and failed its 0.15 target. 1 false incident in 200 clean windows.</p>
               <p class="tech">MLflow, FastAPI, DVC</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/mlops-pipeline">Code<span class="sr"> for mlops-pipeline</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> mlops-pipeline</span></button>
+              </p>
             </li>
           </ul>
         </section>
@@ -225,83 +387,150 @@
         <section class="group" id="ai-engineering" aria-labelledby="ai-engineering-title">
           <h3 id="ai-engineering-title">AI engineering</h3>
           <ul>
-            <li>
-              <h4><a href="https://github.com/Prithv122/production-rag">production-rag</a> <a class="demo" href="https://production-rag-385330416945.asia-south1.run.app">Live demo<span class="sr"> for production-rag</span></a></h4>
+            <li class="glass" data-preview="production-rag">
+              <h4><a href="https://github.com/Prithv122/production-rag">production-rag</a></h4>
+              <p class="stat"><strong>0.662</strong> search quality with reranking</p>
               <p>Answers questions about DuckDB, dbt and Dagster docs, with citations.</p>
               <p class="result">Reranking raised search quality (nDCG@10) from 0.602 to 0.662; better-tuned fusion alone reached 0.658. All 141 citation markers resolved.</p>
               <p class="tech">RAG, sentence-transformers, Cloud Run</p>
+              <p class="links">
+                <a href="https://production-rag-385330416945.asia-south1.run.app">Live demo<span class="sr"> for production-rag</span></a>
+                <a href="https://github.com/Prithv122/production-rag">Code<span class="sr"> for production-rag</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> production-rag</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="doc-intelligence">
               <h4><a href="https://github.com/Prithv122/doc-intelligence">doc-intelligence</a></h4>
+              <p class="stat"><strong>0</strong> leaks in 8,832 searches</p>
               <p>Answers questions over scanned documents, and hides pages a user may not read.</p>
               <p class="result">0 leaks in 8,832 searches with synthetic users. Simulated medium scan damage cut recall@5 from 0.739 to 0.463.</p>
               <p class="tech">RAG, access control, OCR</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/doc-intelligence">Code<span class="sr"> for doc-intelligence</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> doc-intelligence</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="structured-extract">
               <h4><a href="https://github.com/Prithv122/structured-extract">structured-extract</a></h4>
+              <p class="stat"><strong>1,200</strong> graded calls for $2.0528</p>
               <p>Pulls settings out of documentation and marks the answers against the software itself.</p>
               <p class="result">1,200 calls for $2.0528. Grounding was 100% because unquoted answers are rejected, yet scope accuracy fell as low as 32%.</p>
               <p class="tech">Pydantic v2, LLM evaluation, OpenRouter</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/structured-extract">Code<span class="sr"> for structured-extract</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> structured-extract</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="llm-eval-harness">
               <h4><a href="https://github.com/Prithv122/llm-eval-harness">llm-eval-harness</a></h4>
+              <p class="stat"><strong>0.335</strong> kappa: judge not trustworthy</p>
               <p>Checks whether an AI judge agrees with a person before it is trusted in CI.</p>
               <p class="result">The local 7B judge was not trustworthy against my own labels on two tasks: kappa 0.335 and 0.048.</p>
               <p class="tech">LLM-as-judge, Cohen&rsquo;s kappa, Ollama, Anthropic</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/llm-eval-harness">Code<span class="sr"> for llm-eval-harness</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> llm-eval-harness</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="mcp-server">
               <h4><a href="https://github.com/Prithv122/mcp-server">mcp-server</a></h4>
+              <p class="stat"><strong>0 of 111</strong> attack payloads got through</p>
               <p>Lets an AI assistant read a data warehouse without being able to change it.</p>
               <p class="result">The first attack run found 5 bypasses. After the fixes, 0 bypasses for these 111 payloads.</p>
               <p class="tech">MCP, DuckDB, security testing</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/mcp-server">Code<span class="sr"> for mcp-server</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> mcp-server</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="agent-system">
               <h4><a href="https://github.com/Prithv122/agent-system">agent-system</a></h4>
+              <p class="stat"><strong>27.8%</strong> correct with repairs, 25.0% without</p>
               <p>Turns questions into SQL and repairs its own query when the database returns an error.</p>
               <p class="result">On a small synthetic warehouse with a local 7B model, repairs moved accuracy from 25.0% to 27.8%. The hypothesis was not supported.</p>
               <p class="tech">LLM agents, DuckDB, Ollama</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/agent-system">Code<span class="sr"> for agent-system</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> agent-system</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="classical-nlp">
               <h4><a href="https://github.com/Prithv122/classical-nlp">classical-nlp</a></h4>
+              <p class="stat"><strong>589.0</strong> cost units, against 939.0</p>
               <p>Routes support tickets with a small text model instead of an LLM.</p>
               <p class="result">After calibration, with a misroute costing 10 handoffs: 589.0 cost units per 1,000 tickets against 939.0 for a local 7B LLM, excluding compute.</p>
               <p class="tech">scikit-learn, NLP, Ollama</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/classical-nlp">Code<span class="sr"> for classical-nlp</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> classical-nlp</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="finetune-transformer">
               <h4><a href="https://github.com/Prithv122/finetune-transformer">finetune-transformer</a></h4>
+              <p class="stat"><strong>0.932</strong> macro-F1 from the simpler model</p>
               <p>Asks how much data fine-tuning needs before it beats simpler methods.</p>
               <p class="result">A null result for this recipe and this dataset: frozen embeddings won at every size, with macro-F1 of 0.932 against 0.918 on all the data.</p>
               <p class="tech">Transformers, PyTorch, Kaggle GPU</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/finetune-transformer">Code<span class="sr"> for finetune-transformer</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> finetune-transformer</span></button>
+              </p>
             </li>
-            <li>
-              <h4><a href="https://github.com/Prithv122/custom-detector">custom-detector</a> <a class="demo" href="https://huggingface.co/Prithv122/custom-detector">Model weights<span class="sr"> for custom-detector</span></a></h4>
+            <li class="glass" data-preview="custom-detector">
+              <h4><a href="https://github.com/Prithv122/custom-detector">custom-detector</a></h4>
+              <p class="stat"><strong>0.953</strong> mAP@50 on an unseen day</p>
               <p>Finds weight plates in gym photos, after I fixed a leak in the public dataset.</p>
               <p class="result">Test mAP@50 of 0.953 on a capture day the model never saw.</p>
               <p class="tech">Computer vision, RF-DETR, Kaggle GPU</p>
+              <p class="links">
+                <a href="https://huggingface.co/Prithv122/custom-detector">Model weights<span class="sr"> for custom-detector</span></a>
+                <a href="https://github.com/Prithv122/custom-detector">Code<span class="sr"> for custom-detector</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> custom-detector</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="segmentation">
               <h4><a href="https://github.com/Prithv122/segmentation">segmentation</a></h4>
+              <p class="stat"><strong>0.946</strong> IoU; a simple threshold got 0.960</p>
               <p>Maps surface water in satellite images.</p>
               <p class="result">A null result: my trained U-Net scored 0.946 IoU against 0.960 for a simple threshold.</p>
               <p class="tech">Computer vision, PyTorch U-Net, Sentinel-2</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/segmentation">Code<span class="sr"> for segmentation</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> segmentation</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="video-analytics">
               <h4><a href="https://github.com/Prithv122/video-analytics">video-analytics</a></h4>
+              <p class="stat"><strong>0.19</strong> best recall in crowds</p>
               <p>Counts people crossing a line in fixed-camera video.</p>
               <p class="result">Misses dominated in crowds: recall never passed 0.19. 3 of 4 planned claims were not supported.</p>
               <p class="tech">RF-DETR, ByteTrack, ONNX Runtime</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/video-analytics">Code<span class="sr"> for video-analytics</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> video-analytics</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="multimodal-search">
               <h4><a href="https://github.com/Prithv122/multimodal-search">multimodal-search</a></h4>
+              <p class="stat"><strong>+0.066</strong> nDCG@10 from reading text</p>
               <p>Finds images by what they show and by the words in them.</p>
               <p class="result">Reading the text added +0.066 nDCG@10 over CLIP alone on text queries, below the pre-registered +0.10 bar.</p>
               <p class="tech">CLIP, PaddleOCR, hybrid retrieval</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/multimodal-search">Code<span class="sr"> for multimodal-search</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> multimodal-search</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="doc-scanner-ocr">
               <h4><a href="https://github.com/Prithv122/doc-scanner-ocr">doc-scanner-ocr</a></h4>
+              <p class="stat"><strong>9 of 9</strong> test documents found</p>
               <p>Straightens photographed documents and reads the text.</p>
               <p class="result">Found 9 of 9 test documents. OCR recall was 50% with CLAHE against 2.2% with adaptive threshold.</p>
               <p class="tech">OpenCV, PaddleOCR, Python</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/doc-scanner-ocr">Code<span class="sr"> for doc-scanner-ocr</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> doc-scanner-ocr</span></button>
+              </p>
             </li>
           </ul>
         </section>
@@ -309,53 +538,93 @@
         <section class="group" id="data-engineering" aria-labelledby="data-engineering-title">
           <h3 id="data-engineering-title">Data engineering</h3>
           <ul>
-            <li>
+            <li class="glass" data-preview="elt-dbt-dagster">
               <h4><a href="https://github.com/Prithv122/elt-dbt-dagster">elt-dbt-dagster</a></h4>
+              <p class="stat"><strong>7,310</strong> weather-days loaded</p>
               <p>Loads daily weather for 10 cities into Postgres, with dbt models run by Dagster.</p>
               <p class="result">7,310 weather-days. Chennai&rsquo;s days at or above 35&nbsp;°C rose from 66 in 2023 to 80 in 2024.</p>
               <p class="tech">dbt, Dagster, PostgreSQL</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/elt-dbt-dagster">Code<span class="sr"> for elt-dbt-dagster</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> elt-dbt-dagster</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="scd2-ingestion">
               <h4><a href="https://github.com/Prithv122/scd2-ingestion">scd2-ingestion</a></h4>
+              <p class="stat"><strong>500 of 500</strong> arrival orders, same history</p>
               <p>Keeps a correct history of changes, even when updates arrive late or out of order.</p>
               <p class="result">500 of 500 random arrival orders of 4,115 synthetic events gave byte-identical history.</p>
               <p class="tech">SCD Type 2, DuckDB, idempotency</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/scd2-ingestion">Code<span class="sr"> for scd2-ingestion</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> scd2-ingestion</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="streaming-pipeline">
               <h4><a href="https://github.com/Prithv122/streaming-pipeline">streaming-pipeline</a></h4>
+              <p class="stat"><strong>369 of 369</strong> checks passed, synthetic</p>
               <p>Measures how long to wait for late orders in 60-second totals.</p>
               <p class="result">On synthetic orders, in stream time, an analytic model&rsquo;s predictions passed 369 of 369 checks over 450 runs.</p>
               <p class="tech">Redpanda, Kafka API, streaming</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/streaming-pipeline">Code<span class="sr"> for streaming-pipeline</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> streaming-pipeline</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="lakehouse">
               <h4><a href="https://github.com/Prithv122/lakehouse">lakehouse</a></h4>
+              <p class="stat"><strong>28.2x</strong> fewer bytes planned, out-of-order data</p>
               <p>Measures how table layout changes what a query has to read.</p>
               <p class="result">On synthetic data arriving out of order, daily partitions planned 28.2 times fewer bytes for a one-day query, and 2.5 times when it arrived in order. H1 and H2 were not supported.</p>
               <p class="tech">Apache Iceberg, Delta Lake, PyArrow</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/lakehouse">Code<span class="sr"> for lakehouse</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> lakehouse</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="data-quality">
               <h4><a href="https://github.com/Prithv122/data-quality">data-quality</a></h4>
+              <p class="stat"><strong>104 of 120</strong> fault conditions caught</p>
               <p>Plants eight kinds of fault in a data stream and scores which checks catch them.</p>
               <p class="result">On synthetic data (5 seeds per cell), rolling thresholds caught 104 of 120 fault conditions and dbt tests 70 of 120. No rule caught an in-range +5 C shift.</p>
               <p class="tech">Data quality, dbt, Iceberg</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/data-quality">Code<span class="sr"> for data-quality</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> data-quality</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="schema-design">
               <h4><a href="https://github.com/Prithv122/schema-design">schema-design</a></h4>
+              <p class="stat"><strong>112x</strong> largest gain from tuning</p>
               <p>Designs a library database, with an index only where measurement says it helps.</p>
               <p class="result">Tuned queries ran up to 112 times faster, and no faster where a full scan was already right.</p>
               <p class="tech">PostgreSQL, indexing, Docker</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/schema-design">Code<span class="sr"> for schema-design</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> schema-design</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="query-service">
               <h4><a href="https://github.com/Prithv122/query-service">query-service</a></h4>
+              <p class="stat"><strong>13 of 13</strong> injection payloads rejected</p>
               <p>Serves warehouse queries while blocking SQL injection.</p>
               <p class="result">13 of 13 injection payloads rejected. Cached queries ran up to 22.1 times faster.</p>
               <p class="tech">DuckDB, SQL safety, caching</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/query-service">Code<span class="sr"> for query-service</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> query-service</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="async-jobs">
               <h4><a href="https://github.com/Prithv122/async-jobs">async-jobs</a></h4>
+              <p class="stat"><strong>2.08 s</strong> for a batch of 5 jobs</p>
               <p>Processes uploads in the background and retries failed webhooks.</p>
               <p class="result">A 5-job batch of simulated work took 2.08 s, against an estimated 10.0 s one after another.</p>
               <p class="tech">FastAPI, Redis, task queues</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/async-jobs">Code<span class="sr"> for async-jobs</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> async-jobs</span></button>
+              </p>
             </li>
           </ul>
         </section>
@@ -363,107 +632,198 @@
         <section class="group" id="analytics-python" aria-labelledby="analytics-python-title">
           <h3 id="analytics-python-title">Analytics and Python</h3>
           <ul>
-            <li>
+            <li class="glass" data-preview="sql-cookbook">
               <h4><a href="https://github.com/Prithv122/sql-cookbook">sql-cookbook</a></h4>
+              <p class="stat"><strong>12 of 12</strong> recipes tested</p>
               <p>Twelve tested SQL recipes, from window functions to sessions and pivots.</p>
               <p class="result">On three synthetic-data queries, window functions ran 1.6 to 2.5 times faster than correlated subqueries.</p>
               <p class="tech">SQL, DuckDB, pytest</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/sql-cookbook">Code<span class="sr"> for sql-cookbook</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> sql-cookbook</span></button>
+              </p>
             </li>
-            <li>
-              <h4><a href="https://github.com/Prithv122/cohort-funnel">cohort-funnel</a> <a class="demo" href="https://cohort-funnel-3msbfxga23gaevkbhy9haa.streamlit.app">Live demo<span class="sr"> for cohort-funnel</span></a></h4>
+            <li class="glass" data-preview="cohort-funnel">
+              <h4><a href="https://github.com/Prithv122/cohort-funnel">cohort-funnel</a></h4>
+              <p class="stat"><strong>2.3x</strong> overcount by the naive funnel</p>
               <p>Shows where users drop out and which cohorts come back.</p>
               <p class="result">On synthetic data, the naive funnel reported 2.3 times the true conversion: 6.17% against 2.71%.</p>
               <p class="tech">Product analytics, DuckDB, Streamlit</p>
+              <p class="links">
+                <a href="https://cohort-funnel-3msbfxga23gaevkbhy9haa.streamlit.app">Live demo<span class="sr"> for cohort-funnel</span></a>
+                <a href="https://github.com/Prithv122/cohort-funnel">Code<span class="sr"> for cohort-funnel</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> cohort-funnel</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="geo-graph">
               <h4><a href="https://github.com/Prithv122/geo-graph">geo-graph</a></h4>
+              <p class="stat"><strong>97.09%</strong> within a 15-minute walk</p>
               <p>Compares a straight-line circle with the real walk to a hospital or clinic.</p>
               <p class="result">In one city centre, mapped streets put 97.09% of residents within a 15-minute walk, not the 100.00% a circle gives. The gap was smaller than I predicted.</p>
               <p class="tech">Geospatial, networkx, OpenStreetMap</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/geo-graph">Code<span class="sr"> for geo-graph</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> geo-graph</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="messy-data-eda">
               <h4><a href="https://github.com/Prithv122/messy-data-eda">messy-data-eda</a></h4>
+              <p class="stat"><strong>12,000</strong> clean rows from 12,180</p>
               <p>Cleans a messy online-shop export and records every decision.</p>
               <p class="result">On synthetic data, cleaning changed the top payment method from PayPal to cash on delivery.</p>
               <p class="tech">pandas, data cleaning, EDA</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/messy-data-eda">Code<span class="sr"> for messy-data-eda</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> messy-data-eda</span></button>
+              </p>
             </li>
-            <li>
-              <h4><a href="https://github.com/Prithv122/scrollytelling">scrollytelling</a> <a class="demo" href="https://prithv122.github.io/scrollytelling/">Live demo<span class="sr"> for scrollytelling</span></a></h4>
+            <li class="glass" data-preview="scrollytelling">
+              <h4><a href="https://github.com/Prithv122/scrollytelling">scrollytelling</a></h4>
+              <p class="stat"><strong>4.3x</strong> growth in solar generation</p>
               <p>Three scrolling stories about India&rsquo;s electricity, heat and air, with charts drawn by hand-built code.</p>
               <p class="result">Solar generation grew 4.3 times from 2019 to 2025. Reanalysis weather data showed 0 clear rises across 12 heat series.</p>
               <p class="tech">Vanilla JS, SVG, data storytelling</p>
+              <p class="links">
+                <a href="https://prithv122.github.io/scrollytelling/">Live demo<span class="sr"> for scrollytelling</span></a>
+                <a href="https://github.com/Prithv122/scrollytelling">Code<span class="sr"> for scrollytelling</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> scrollytelling</span></button>
+              </p>
             </li>
-            <li>
-              <h4><a href="https://github.com/Prithv122/fastapi-service">fastapi-service</a> <a class="demo" href="https://fastapi-service-alx5.onrender.com/docs">Live demo<span class="sr"> for fastapi-service</span></a></h4>
+            <li class="glass" data-preview="fastapi-service">
+              <h4><a href="https://github.com/Prithv122/fastapi-service">fastapi-service</a></h4>
+              <p class="stat"><strong>27</strong> tests at 86% coverage</p>
               <p>An API for stock research and trade records, private to each user.</p>
               <p class="result">27 tests at 86% coverage, 4 of them checking that users can&rsquo;t see each other&rsquo;s data.</p>
               <p class="tech">FastAPI, PostgreSQL, JWT</p>
+              <p class="links">
+                <a href="https://fastapi-service-alx5.onrender.com/docs">Live demo<span class="sr"> for fastapi-service</span></a>
+                <a href="https://github.com/Prithv122/fastapi-service">Code<span class="sr"> for fastapi-service</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> fastapi-service</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="observable-api">
               <h4><a href="https://github.com/Prithv122/observable-api">observable-api</a></h4>
+              <p class="stat"><strong>2.7x</strong> throughput with caching</p>
               <p>An analytics API built to be monitored and to stay fast under load.</p>
               <p class="result">Caching gave 2.7 times the throughput and cut p95 from 660 to 160 ms, at a 99.0% hit rate.</p>
               <p class="tech">FastAPI, Redis, Prometheus</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/observable-api">Code<span class="sr"> for observable-api</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> observable-api</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="websocket-live">
               <h4><a href="https://github.com/Prithv122/websocket-live">websocket-live</a></h4>
+              <p class="stat"><strong>23.6 ms</strong> p95 with 10% of clients stalled</p>
               <p>A live dashboard that keeps working when some viewers stop reading.</p>
               <p class="result">On a single machine, with 4 KB messages and 10% of 200 clients stalled, one queue per client kept p95 at 23.6 ms. The simple version delivered 0%.</p>
               <p class="tech">WebSockets, FastAPI, Vanilla JS</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/websocket-live">Code<span class="sr"> for websocket-live</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> websocket-live</span></button>
+              </p>
             </li>
-            <li>
-              <h4><a href="https://github.com/Prithv122/offline-pwa">offline-pwa</a> <a class="demo" href="https://offline-pwa-dou.pages.dev">Live demo<span class="sr"> for offline-pwa</span></a></h4>
+            <li class="glass" data-preview="offline-pwa">
+              <h4><a href="https://github.com/Prithv122/offline-pwa">offline-pwa</a></h4>
+              <p class="stat"><strong>1,000</strong> simulated fault runs passed</p>
               <p>A gym log that works without a signal and syncs later.</p>
               <p class="result">1,000 of 1,000 simulated fault runs passed all 7 sync checks after a clean reconnect.</p>
               <p class="tech">Service worker, IndexedDB, Cloudflare D1</p>
+              <p class="links">
+                <a href="https://offline-pwa-dou.pages.dev">Live demo<span class="sr"> for offline-pwa</span></a>
+                <a href="https://github.com/Prithv122/offline-pwa">Code<span class="sr"> for offline-pwa</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> offline-pwa</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="flask-crud">
               <h4><a href="https://github.com/Prithv122/flask-crud">flask-crud</a></h4>
+              <p class="stat"><strong>25</strong> tests at 90% coverage</p>
               <p>Tracks job applications and bookmarks behind a login.</p>
               <p class="result">25 tests at 90% coverage.</p>
               <p class="tech">Flask, SQLite, authentication</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/flask-crud">Code<span class="sr"> for flask-crud</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> flask-crud</span></button>
+              </p>
             </li>
-            <li>
-              <h4><a href="https://github.com/Prithv122/css-components">css-components</a> <a class="demo" href="https://prithv122.github.io/css-components/">Live demo<span class="sr"> for css-components</span></a></h4>
+            <li class="glass" data-preview="css-components">
+              <h4><a href="https://github.com/Prithv122/css-components">css-components</a></h4>
+              <p class="stat"><strong>0</strong> lines of JavaScript</p>
               <p>Buttons, cards, forms and a pop-up window, with no JavaScript.</p>
               <p class="result">Lighthouse 100 in all four categories.</p>
               <p class="tech">CSS, accessibility</p>
+              <p class="links">
+                <a href="https://prithv122.github.io/css-components/">Live demo<span class="sr"> for css-components</span></a>
+                <a href="https://github.com/Prithv122/css-components">Code<span class="sr"> for css-components</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> css-components</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="file-organiser">
               <h4><a href="https://github.com/Prithv122/file-organiser">file-organiser</a></h4>
+              <p class="stat"><strong>25 to 28x</strong> faster duplicate search</p>
               <p>Sorts and de-duplicates files, with full undo.</p>
               <p class="result">On synthetic files, found duplicates 25 to 28 times faster than hashing every file in full.</p>
               <p class="tech">Python, CLI design, transactions</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/file-organiser">Code<span class="sr"> for file-organiser</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> file-organiser</span></button>
+              </p>
             </li>
-            <li>
-              <h4><a href="https://github.com/Prithv122/filetx">filetx</a> <a class="demo" href="https://pypi.org/project/filetx/">PyPI page<span class="sr"> for filetx</span></a></h4>
+            <li class="glass" data-preview="filetx">
+              <h4><a href="https://github.com/Prithv122/filetx">filetx</a></h4>
+              <p class="stat"><strong>100%</strong> test coverage, 73 tests</p>
               <p>Undoes batch file changes safely. Published on PyPI.</p>
               <p class="result">73 tests at 100% coverage.</p>
               <p class="tech">Python, packaging, PyPI</p>
+              <p class="links">
+                <a href="https://pypi.org/project/filetx/">PyPI page<span class="sr"> for filetx</span></a>
+                <a href="https://github.com/Prithv122/filetx">Code<span class="sr"> for filetx</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> filetx</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="ledger-cli">
               <h4><a href="https://github.com/Prithv122/ledger-cli">ledger-cli</a></h4>
+              <p class="stat"><strong>36</strong> tests at 99% coverage</p>
               <p>Double-entry accounts in the terminal, with bank CSV import.</p>
               <p class="result">36 tests at 99% coverage.</p>
               <p class="tech">Python, SQLite, data modelling</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/ledger-cli">Code<span class="sr"> for ledger-cli</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> ledger-cli</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="async-crawler">
               <h4><a href="https://github.com/Prithv122/async-crawler">async-crawler</a></h4>
+              <p class="stat"><strong>5.3x</strong> faster with concurrent requests</p>
               <p>Checks a site&rsquo;s links while respecting robots.txt and rate limits.</p>
               <p class="result">5.3 times faster with concurrent requests on a local test site. 82 tests at 100% coverage.</p>
               <p class="tech">Python, asyncio, httpx</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/async-crawler">Code<span class="sr"> for async-crawler</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> async-crawler</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="logstats">
               <h4><a href="https://github.com/Prithv122/logstats">logstats</a></h4>
+              <p class="stat"><strong>99%</strong> test coverage, 28 tests</p>
               <p>Summarises very large log files without loading them into memory.</p>
               <p class="result">28 tests at 99% coverage.</p>
               <p class="tech">Python standard library, streaming</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/logstats">Code<span class="sr"> for logstats</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> logstats</span></button>
+              </p>
             </li>
-            <li>
+            <li class="glass" data-preview="pytemplate">
               <h4><a href="https://github.com/Prithv122/pytemplate">pytemplate</a></h4>
+              <p class="stat"><strong>8</strong> files ready in each new project</p>
               <p>Sets up a new Python project with tests and CI ready.</p>
               <p class="result">8 files generated per project, with every branch tested.</p>
               <p class="tech">Python, tooling, CI/CD</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/pytemplate">Code<span class="sr"> for pytemplate</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> pytemplate</span></button>
+              </p>
             </li>
           </ul>
         </section>
@@ -481,6 +841,12 @@
     </footer>
   </div>
 
-  <script src="js/theme.js" defer></script>
+  <div id="preview" popover="auto" role="dialog" aria-label="Project preview">
+    <img src="img/map-760.avif" width="720" height="450" alt="" loading="lazy" />
+    <p></p>
+  </div>
+
+  <script src="js/previews.js" defer></script>
+  <script src="js/site.js" defer></script>
 </body>
 </html>

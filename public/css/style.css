@@ -14,7 +14,7 @@
   --tile: #ffffff;
   --control: #dfe4ea;
   --ink: #16202c;
-  --ink-soft: #465465;
+  --ink-soft: #3d4a5a;
   --bar-soft: #cfd8e4;
 
   --science: #2456d6;
@@ -23,10 +23,15 @@
   --analytics: #ffc94d;
 
   /* The same four as text on a tile */
-  --science-text: #2456d6;
+  --science-text: #1f4cc0;
   --ai-text: #7a2e8e;
-  --engineering-text: #0f7a54;
-  --analytics-text: #855600;
+  --engineering-text: #0a5a3e;
+  --analytics-text: #7a4e00;
+
+  --glass: linear-gradient(155deg, rgb(255 255 255 / 74%), rgb(255 255 255 / 40%));
+  --glass-edge: rgb(255 255 255 / 90%);
+  --glass-shade: rgb(22 32 44 / 14%);
+  --sheen: rgb(255 255 255 / 85%);
 
   --text-small: 0.9375rem;
   --text-body: 1.0625rem;
@@ -39,6 +44,10 @@
   --pad: 1.75rem;
   --radius: 1.625rem;
   --tap: 2.75rem;
+
+  --spring: linear(0, 0.36 12%, 0.86 27%, 1.06 40%, 1.05 52%, 0.99 70%, 1);
+  --quick: 160ms;
+  --turn: 520ms;
 }
 
 :root[data-theme="dark"] {
@@ -47,12 +56,16 @@
   --tile: #1b232d;
   --control: #2c3744;
   --ink: #f1f4f8;
-  --ink-soft: #b9c4d0;
+  --ink-soft: #d3dbe5;
   --bar-soft: #3d4b5c;
   --science-text: #9dbbff;
   --ai-text: #e0a3ef;
   --engineering-text: #72d6ae;
   --analytics-text: #ffc94d;
+  --glass: linear-gradient(155deg, rgb(255 255 255 / 13%), rgb(255 255 255 / 5%));
+  --glass-edge: rgb(255 255 255 / 20%);
+  --glass-shade: rgb(0 0 0 / 45%);
+  --sheen: rgb(255 255 255 / 12%);
 }
 
 /* Without the script, follow the system setting. */
@@ -63,12 +76,16 @@
     --tile: #1b232d;
     --control: #2c3744;
     --ink: #f1f4f8;
-    --ink-soft: #b9c4d0;
+    --ink-soft: #d3dbe5;
     --bar-soft: #3d4b5c;
     --science-text: #9dbbff;
     --ai-text: #e0a3ef;
     --engineering-text: #72d6ae;
     --analytics-text: #ffc94d;
+    --glass: linear-gradient(155deg, rgb(255 255 255 / 13%), rgb(255 255 255 / 5%));
+    --glass-edge: rgb(255 255 255 / 20%);
+    --glass-shade: rgb(0 0 0 / 45%);
+    --sheen: rgb(255 255 255 / 12%);
   }
 }
 
@@ -171,8 +188,85 @@ a {
 }
 
 .name {
-  white-space: nowrap;
+  gap: 0.75rem;
+  font-size: 1.75rem;
   font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.site-header .name,
+.site-header .name:hover {
+  text-decoration: none;
+}
+
+/* The mark: four tiles, one per project group. On hover they become a rising bar chart. */
+.mark {
+  position: relative;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.mark i {
+  position: absolute;
+  left: calc(var(--x) * 1.25rem);
+  bottom: calc(var(--y) * 1.25rem);
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+  transform-origin: 0 100%;
+  transition: transform 520ms var(--spring) calc(var(--n) * 45ms);
+}
+
+.mark i:nth-child(1) {
+  --x: 0; --y: 1; --n: 0;
+  --bar: translate(0, 1.25rem) scale(0.42, 0.8);
+  background: var(--science);
+}
+
+.mark i:nth-child(2) {
+  --x: 1; --y: 1; --n: 1;
+  --bar: translate(-0.65rem, 1.25rem) scale(0.42, 1.25);
+  background: var(--ai);
+}
+
+.mark i:nth-child(3) {
+  --x: 0; --y: 0; --n: 2;
+  --bar: translate(1.2rem, 0) scale(0.42, 1.7);
+  background: var(--engineering);
+}
+
+.mark i:nth-child(4) {
+  --x: 1; --y: 0; --n: 3;
+  --bar: translate(0.55rem, 0) scale(0.42, 2.35);
+  background: var(--analytics);
+}
+
+.name:hover .mark i,
+.name:focus-visible .mark i,
+.name.is-playing .mark i {
+  transform: var(--bar);
+}
+
+.letters span {
+  display: inline-block;
+}
+
+.name:hover .letters span,
+.name:focus-visible .letters span,
+.name.is-playing .letters span {
+  animation: hop 460ms ease-out calc(var(--i) * 35ms);
+}
+
+@keyframes hop {
+  35% {
+    transform: translateY(-0.32em) rotate(-4deg);
+  }
+
+  70% {
+    transform: translateY(0.05em);
+  }
 }
 
 .site-header nav ul {
@@ -189,9 +283,14 @@ a {
   text-decoration: none;
 }
 
-.site-header a:hover,
-.site-footer a:hover {
+.site-header nav a,
+.site-footer a {
   text-decoration: underline;
+}
+
+.site-header nav a:hover,
+.site-footer a:hover {
+  text-decoration-thickness: 3px;
 }
 
 button {
@@ -205,7 +304,10 @@ button {
 }
 
 #theme-toggle {
-  padding: 0 1rem;
+  padding: 0 1.125rem;
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 500;
   font-size: var(--text-small);
 }
 
@@ -218,14 +320,162 @@ button {
 }
 
 .tile {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  border-radius: var(--radius);
+  perspective: 90rem;
+  transition: transform 260ms var(--spring);
+}
+
+.intro,
+.face {
+  background: var(--tile);
+}
+
+.face {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.875rem;
   min-width: 0;
   padding: var(--pad);
   overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--tile);
+  border-radius: inherit;
+  backface-visibility: hidden;
+  transition: transform var(--turn) cubic-bezier(0.3, 0.7, 0.2, 1), box-shadow 260ms ease-out;
+}
+
+.back[hidden] {
+  display: none;
+}
+
+.can-turn .face:not(.back) {
+  cursor: pointer;
+}
+
+.can-turn .back {
+  transform: rotateY(180deg);
+}
+
+.is-turned .face:not(.back) {
+  transform: rotateY(-180deg);
+}
+
+.is-turned .back {
+  transform: none;
+}
+
+@media (hover: hover) {
+  .tile:not(.intro):hover {
+    z-index: 1;
+    transform: translateY(-5px) scale(1.012);
+  }
+
+  .tile:not(.intro):hover .face {
+    box-shadow: 0 1.25rem 2.5rem -1.25rem var(--glass-shade);
+  }
+}
+
+.chart-title {
+  margin-bottom: -0.375rem;
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.turn {
+  align-self: start;
+  padding: 0 1rem;
+  border: 1.5px solid currentcolor;
+  background: none;
+  color: inherit;
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.found {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.125rem;
+  font-size: var(--text-small);
+  list-style: disc;
+}
+
+.turn:hover {
+  background: rgb(127 140 155 / 24%);
+}
+
+.wide .found {
+  gap: 0.75rem;
+  font-size: 1rem;
+}
+
+.back .turn {
+  margin-top: auto;
+}
+
+/* Small charts, drawn in the tile's own text colour */
+
+.cols {
+  display: flex;
+  align-items: end;
+  gap: 0.375rem;
+  height: 4.5rem;
+  margin-top: 0.25rem;
+}
+
+.cols span {
+  flex: 1;
+  height: var(--h);
+  border-radius: 0.25rem 0.25rem 0 0;
+  background: currentcolor;
+  opacity: 0.45;
+}
+
+.cols .hi {
+  opacity: 1;
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -0.5rem;
+}
+
+.hbars {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  font-size: var(--text-small);
+}
+
+.hbars div {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0.625rem;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background: rgb(127 140 155 / 16%);
+}
+
+.hbars div::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w);
+  background: rgb(127 140 155 / 34%);
+}
+
+.hbars dt,
+.hbars dd {
+  position: relative;
+  margin: 0;
+}
+
+.hbars dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .tile h2 {
@@ -246,6 +496,8 @@ button {
 }
 
 .intro {
+  display: flex;
+  flex-direction: column;
   justify-content: center;
   gap: 1.375rem;
   min-height: 32rem;
@@ -254,6 +506,23 @@ button {
 
 .intro h1 {
   font-size: var(--text-headline);
+  line-height: 1.24;
+}
+
+.marker {
+  padding: 0.04em 0.16em;
+  border-radius: 0.14em;
+  background: var(--analytics);
+  color: #16202c;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* On dark the yellow is bright enough to be the text itself. */
+:root[data-theme="dark"] .marker {
+  padding: 0;
+  background: none;
+  color: var(--analytics);
 }
 
 .intro p {
@@ -283,6 +552,11 @@ button {
   color: var(--page);
 }
 
+.actions .hello {
+  background: var(--science);
+  color: #ffffff;
+}
+
 .actions a:hover,
 button:hover {
   box-shadow: inset 0 0 0 2px currentcolor;
@@ -291,8 +565,10 @@ button:hover {
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin-block: auto -0.625rem;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  margin-block: auto 0;
+  padding-top: 0.375rem;
   font-size: var(--text-small);
   font-weight: 500;
 }
@@ -322,19 +598,19 @@ button:hover {
   color: #ffffff;
 }
 
-.science {
+.science .face {
   background: var(--science);
 }
 
-.ai {
+.ai .face {
   background: var(--ai);
 }
 
-.engineering {
+.engineering .face {
   background: var(--engineering);
 }
 
-.analytics {
+.analytics .face {
   background: var(--analytics);
   color: #16202c;
 }
@@ -355,11 +631,14 @@ button:hover {
 }
 
 /* The map is geo-graph's own data, so the tile keeps the map's dark ground in both themes. */
-.map {
-  gap: 0;
-  padding: 0;
+.map .face {
   background: #0d2230;
   color: #ffffff;
+}
+
+.map .face:not(.back) {
+  gap: 0;
+  padding: 0;
 }
 
 .map picture {
@@ -401,8 +680,12 @@ button:hover {
   background: linear-gradient(90deg, #1f5d73, #3f93a3, #f3c25b, #ff7a3d);
 }
 
+.links .turn {
+  margin-inline-start: auto;
+}
+
 .map .links {
-  margin-block: 0 -0.625rem;
+  margin-block: 0;
 }
 
 /* Funnel chart: plain HTML bars, readable as a table */
@@ -516,12 +799,69 @@ button:hover {
   color: var(--page);
 }
 
+/* Glass needs something behind it: a soft wash of the group's own colour. */
 .group {
-  margin-top: var(--gap);
+  position: relative;
+  isolation: isolate;
+  margin-top: 1.5rem;
   padding: var(--pad);
+  overflow: hidden;
   border-radius: var(--radius);
-  background: var(--tile);
+  background:
+    radial-gradient(34rem 26rem at 6% 0%, color-mix(in srgb, var(--tint) 58%, transparent), transparent 72%),
+    radial-gradient(40rem 34rem at 96% 38%, color-mix(in srgb, var(--tint) 46%, transparent), transparent 72%),
+    radial-gradient(36rem 30rem at 22% 100%, color-mix(in srgb, var(--tint) 50%, transparent), transparent 72%),
+    var(--tile);
   scroll-margin-top: 1rem;
+}
+
+#data-science {
+  --tint: var(--science);
+  --name: var(--science-text);
+}
+
+#ai-engineering {
+  --tint: var(--ai);
+  --name: var(--ai-text);
+}
+
+#data-engineering {
+  --tint: var(--engineering);
+  --name: var(--engineering-text);
+}
+
+#analytics-python {
+  --tint: var(--analytics);
+  --name: var(--analytics-text);
+}
+
+/* Yellow and green are too bright behind light text, so dark mode washes with deeper versions. */
+:root[data-theme="dark"] #analytics-python {
+  --tint: #7d5d12;
+}
+
+:root[data-theme="dark"] #data-engineering {
+  --tint: #0b5f42;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #analytics-python {
+    --tint: #7d5d12;
+  }
+
+  :root:not([data-theme="light"]) #data-engineering {
+    --tint: #0b5f42;
+  }
+
+  :root:not([data-theme="light"]) .marker {
+    padding: 0;
+    background: none;
+    color: var(--analytics);
+  }
+}
+
+.group[hidden] {
+  display: none;
 }
 
 .group h3 {
@@ -529,53 +869,159 @@ button:hover {
   font-size: 1.5rem;
 }
 
-#data-science h3 {
-  color: var(--science-text);
-}
-
-#ai-engineering h3 {
-  color: var(--ai-text);
-}
-
-#data-engineering h3 {
-  color: var(--engineering-text);
-}
-
-#analytics-python h3 {
-  color: var(--analytics-text);
-}
-
 .group ul {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.75rem 3rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
 }
 
-.group h4 {
-  font-size: var(--text-body);
+.glass {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.375rem;
+  overflow: hidden;
+  border: 1px solid var(--glass-edge);
+  border-radius: 1.125rem;
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 0.75rem 1.5rem -1rem var(--glass-shade);
+  transition: transform 260ms var(--spring), box-shadow 260ms ease-out;
+}
+
+.glass[hidden] {
+  display: none;
+}
+
+/* A highlight that follows the pointer across the glass */
+.glass::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(14rem circle at var(--mx, 50%) var(--my, 0%), var(--sheen), transparent 70%);
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+
+@media (hover: hover) {
+  .glass:hover {
+    transform: translateY(-4px);
+    box-shadow: inset 0 1px 0 var(--glass-edge), 0 1.25rem 2rem -1rem var(--glass-shade);
+  }
+
+  .glass:hover::before {
+    opacity: 1;
+  }
+}
+
+.glass h4 {
+  font-size: 1.1875rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
-.group h4 a {
+.glass h4 a {
   display: inline-block;
-  padding-block: 0.5rem;
+  padding-block: 0.25rem;
 }
 
-.group h4 .demo {
-  margin-inline-start: 0.875rem;
+.stat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5rem;
   font-size: var(--text-small);
   font-weight: 500;
 }
 
-.group li p {
-  max-width: 36em;
+.stat strong {
+  color: var(--name);
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
-.group .result,
-.group .tech {
-  margin-top: 0.25rem;
+.glass .result,
+.glass .tech {
+  font-size: var(--text-small);
+}
+
+.glass .result {
   color: var(--ink-soft);
+}
+
+.glass .tech {
+  color: var(--name);
+  font-weight: 500;
+}
+
+.peek {
+  min-height: var(--tap);
+  padding: 0;
+  background: none;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.peek:hover {
+  box-shadow: none;
+  text-decoration-thickness: 2px;
+}
+
+.show-all {
+  margin-top: var(--gap);
+  padding: 0 1.25rem;
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 500;
+}
+
+/* Preview picture */
+
+/* The panel never catches the pointer, so it can't close itself by covering the link. */
+#preview {
+  position: fixed;
+  pointer-events: none;
+  inset: auto;
+  width: min(26rem, calc(100vw - 1.75rem));
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-edge);
+  border-radius: 1.125rem;
+  background: var(--tile);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 3.5rem -0.75rem rgb(10 18 28 / 55%);
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transition: opacity var(--quick) ease-out, transform 220ms ease-out, overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+#preview:popover-open {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  #preview:popover-open {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+#preview img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+}
+
+#preview p {
+  padding: 0.75rem 1rem 0.875rem;
   font-size: var(--text-small);
 }
 
@@ -608,7 +1054,11 @@ button:hover {
   }
 
   .map {
-    min-height: 30rem;
+    min-height: 34rem;
+  }
+
+  .group ul {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -626,11 +1076,18 @@ button:hover {
   }
 
   .site-header {
-    padding-inline: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    padding-inline: 0;
+  }
+
+  .site-header nav {
+    flex: 1;
   }
 
   .site-header nav ul {
-    gap: 1rem;
+    justify-content: flex-end;
+    gap: 0.75rem;
   }
 
   .on-page {
@@ -642,11 +1099,32 @@ button:hover {
   }
 
   .map {
-    min-height: 27rem;
+    min-height: 31rem;
+  }
+
+  .group {
+    padding: 1.25rem 0.625rem 0.625rem;
+  }
+
+  .group h3 {
+    padding-inline: 0.625rem;
   }
 
   .group ul {
     grid-template-columns: 1fr;
+  }
+
+  .name {
+    gap: 0.375rem;
+    font-size: 1.1875rem;
+  }
+
+  .mark {
+    zoom: 0.62;
+  }
+
+  .tile {
+    grid-column: 1 / -1;
   }
 
   .funnel .bar-cell {
@@ -666,6 +1144,23 @@ button:hover {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .tile,
+  .glass,
+  .face,
+  .mark i,
+  #preview {
+    transition: none;
+  }
+
+  .tile:not(.intro):hover,
+  .glass:hover {
+    transform: none;
+  }
+
+  .name .letters span {
+    animation: none !important;
   }
 }
 

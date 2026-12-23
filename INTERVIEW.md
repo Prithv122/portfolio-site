@@ -16,7 +16,7 @@ against the built `public/` directory, asserting Performance/Accessibility/Best
 Practices/SEO all ≥95 — a failing score fails the build, it's not just a number I glance at.
 `deploy.yml` runs `actions/deploy-pages` to publish to GitHub Pages. Content-wise: a headline beside
 a real map from my geo-graph project, six more project tiles, then all 44 projects in four role
-groups with a filter. The filter and the theme button are the only script; without it every project
+groups with a filter. Script adds the filter, the theme button, tiles that turn over and preview pictures; without it every project
 is still listed. Each project has a plain description, a measured result from its own README and
 the tools it uses.
 

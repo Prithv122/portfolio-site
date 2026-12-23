@@ -37,6 +37,8 @@ Vanilla HTML5 / CSS3 / JS — no framework, no bundler. npm used only for two de
   number goes on a card that the README does not state. When a project ships, add its card to
   the matching role group in the same pass, and re-check any card whose README changed.
 - **Keep the README's qualifiers** (synthetic, simulated, one dataset, null result, hypothesis not supported).
+- **Preview pictures** are `public/img/previews/<repo>.webp` (720 x 450, under 45 KB); captions and alt text are in `js/previews.js`.
+  A new project needs both. A project without a picture simply has no Preview button.
 - **The count 44 appears in** the title tags, the intro, the main button, the list heading and the filter
   buttons, which also carry each group's own count.
 - **Colours, text sizes, gaps and radius are named once** at the top of `css/style.css`. Use the names. Each strong

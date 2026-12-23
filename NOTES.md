@@ -191,6 +191,15 @@ Keep it rough. Rough is the point.
   100 / 100 on all three runs. On this Windows PC a freshly started headless Chrome scored about 70 for performance
   (long unattributed tasks, smaller without rounded corners), so the Linux figure is the one to compare with CI.
 
+### 2026-12-23 — second round: turning tiles, previews, stronger buttons
+
+- **Buttons and links:** the pale buttons disappeared on white. The LinkedIn button is now blue, the theme button uses the text colour,
+  "More results" has an outline, and header links are underlined all the time.
+- **Tiles turn over** to show more findings. The side facing away is `inert`, so it can't be reached by keyboard or read aloud.
+- **Preview pictures** open on hover, and from a Preview button for touch and keyboard. They load only when opened.
+- **Glass cards** use layered gradients, not `backdrop-filter`: 44 live blurs would make scrolling slow.
+- **Broke:** `display: flex` on the cards overrode `hidden`, so phones showed all 44 instead of four a group. Fixed.
+
 ---
 
 ## Rejected approaches

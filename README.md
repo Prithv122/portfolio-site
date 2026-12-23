@@ -23,6 +23,9 @@ is 44 projects in four groups, one per target role, with seven of them shown fir
 comes from the linked repo's own README, never from memory or a progress log, and keeps that README's
 qualifiers (synthetic data, simulated, null result).
 
+The preview pictures are the projects' own apps, committed figures and command output, or charts drawn from their README numbers. The
+doc-scanner-ocr one uses a cropped photo from SmartDoc 2015 (CC BY 4.0).
+
 The map tile is drawn from [geo-graph](https://github.com/Prithv122/geo-graph)'s committed street network:
 walking minutes at 5 km/h from each street to the nearest mapped hospital, clinic or doctor. Map data ©
 OpenStreetMap contributors, ODbL.
@@ -32,7 +35,7 @@ OpenStreetMap contributors, ODbL.
 ```mermaid
 flowchart LR
     A[index.html] --> B[CSS Grid tiles]
-    A --> C[theme.js — dark mode, project filter]
+    A --> C["site.js — dark mode, filter,<br/>turning tiles, preview pictures"]
     B --> D[GitHub Actions: html-validate]
     B --> E[GitHub Actions: Lighthouse CI]
     D --> F[GitHub Pages]
@@ -44,8 +47,9 @@ flowchart LR
 | Decision | Chose | Over | Why |
 |---|---|---|---|
 | Scaffold | Hand-built static-site structure (`public/` deploy root + npm dev-only tooling) | The portfolio's default `_template/` (uv + pyproject.toml + pytest) | This project has zero Python; forcing a Python scaffold onto an HTML/CSS/JS site would be dead weight for the sake of consistency. |
-| "Tests" | HTML validation (`html-validate`) + Lighthouse CI gated at ≥95 on all four categories | A JS test framework (Jest/Vitest) with DOM assertions | There's little application logic to unit-test — a dark-mode toggle and a project filter. Validity and measured Lighthouse scores are the correctness properties that actually matter for a static site, and they're CI-enforced, not just eyeballed. |
+| "Tests" | HTML validation (`html-validate`) + Lighthouse CI gated at ≥95 on all four categories | A JS test framework (Jest/Vitest) with DOM assertions | There's little application logic to unit-test — a dark-mode toggle, a project filter, tiles that turn over and preview pictures. Validity and measured Lighthouse scores are the correctness properties that actually matter for a static site, and they're CI-enforced, not just eyeballed. |
 | Page order | Seven project tiles first, then a filterable list of all 44 | 44 equal cards (the first design) | Equal cards gave a visitor no place to start. The tiles show the strongest results; the list still holds everything. |
+| More results | Each tile turns over to show what I found; each project has a preview picture | Longer tiles, or a page per project | The first view stays short, and the detail is one click away. Both work by keyboard and touch, and the page is complete without script. |
 | Colour | Grey page; four strong colours, one per project group | Colour as decoration | A colour then tells you which group a tile belongs to. |
 | Theming | CSS custom properties, with a short inline script in `<head>` that applies a saved choice before the first paint | Applying the saved choice from the deferred script | No flash of the wrong theme. Without JavaScript the media query still follows the system setting. |
 | Filter | Buttons stay hidden until the script runs | Always showing them | Without JavaScript every project is listed and no dead control is shown. |
