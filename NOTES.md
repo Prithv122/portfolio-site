@@ -161,6 +161,15 @@ Keep it rough. Rough is the point.
   project's timed benchmark depends on it) and Lighthouse on Windows still hits the `EPERM` profile-cleanup crash.
   The last Lighthouse replay is `5e25f6a`, one card earlier, which passed every assertion.
 
+### 2026-12-23 — doc-intelligence card (44 cards)
+
+- `doc-intelligence` (#48) added in AI engineering after `production-rag`, whose corpus it reuses. The repo is public at
+  `3e16702` (hosted CI green). Header, meta description, README and GUIDELINES say 44.
+- **Stats line checked against that README's section 5:** 8,832 audited queries with 0 forbidden chunks, and recall@5
+  0.739 to 0.463 at medium damage. The card says the users, rules and scan damage are synthetic or simulated.
+- **Checks:** html-validate clean; at 375 px no sideways scroll and no console errors. Lighthouse was not run locally;
+  hosted CI runs it on push.
+
 ---
 
 ## Rejected approaches

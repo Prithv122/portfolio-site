@@ -18,8 +18,8 @@ explains what the projects are, in plain language, before they'll click into any
 ## 2. The data
 
 Not data-driven — the "content" is the project catalog itself (name, one-line pitch, tech stack,
-links) for each shipped repo, hand-written and updated as new projects ship. As of 2026-11-01 that
-is 43 cards in four groups, one per target role. Each card's stats line is copied from the linked
+links) for each shipped repo, hand-written and updated as new projects ship. As of 2026-12-23 that
+is 44 cards in four groups, one per target role. Each card's stats line is copied from the linked
 repo's own README §5, never from memory or a progress log.
 
 ## 3. Architecture
