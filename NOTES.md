@@ -199,6 +199,8 @@ Keep it rough. Rough is the point.
 - **Preview pictures** open on hover, and from a Preview button for touch and keyboard. They load only when opened.
 - **Glass cards** use layered gradients, not `backdrop-filter`: 44 live blurs would make scrolling slow.
 - **Broke:** `display: flex` on the cards overrode `hidden`, so phones showed all 44 instead of four a group. Fixed.
+- **Checks:** container replay of CI gave 97 to 100 for performance, 100 accessibility, 96 best practices, 100 SEO. The four points were a
+  placeholder image with the wrong shape, since fixed (100 locally). Lowest text contrast 4.52:1. Chrome only; no real phone, Safari or Firefox.
 
 ---
 
