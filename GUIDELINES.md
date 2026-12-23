@@ -9,8 +9,8 @@ and npm-based CI tooling only (no runtime dependency, no build step).
 ## What this is
 
 The portfolio hub — semantic HTML, CSS Grid/Flexbox, dark mode, a11y, Lighthouse 95+, deployed
-to GitHub Pages. Links every shipped repo, one card each, grouped into the four target roles
-(data science & ML, AI engineering, data engineering, analytics & Python development).
+to GitHub Pages. Seven tiles show selected results; a filterable list links every shipped repo, grouped into the four
+target roles (data science & ML, AI engineering, data engineering, analytics & Python development).
 
 ## Stack
 
@@ -23,7 +23,7 @@ Vanilla HTML5 / CSS3 / JS — no framework, no bundler. npm used only for two de
 - [x] CSS Grid/Flexbox layout, no framework
 - [x] Dark mode (respects `prefers-color-scheme`, toggle overrides it)
 - [x] Lighthouse Performance/Accessibility/Best Practices/SEO all ≥ 95, CI-gated — currently 100/100/100/100
-- [x] Links every shipped repo with real descriptions — 44 cards in four role groups as of 2026-12-23
+- [x] Links every shipped repo with real descriptions — 44 projects in four role groups as of 2026-12-23
 - [x] Deployed and live on GitHub Pages — https://prithv122.github.io/portfolio-site/
 - [x] Ship gate passes — INTERVIEW.md and RESUME_BULLET.md answered (2026-08-29, `55e53de`)
 
@@ -36,3 +36,8 @@ Vanilla HTML5 / CSS3 / JS — no framework, no bundler. npm used only for two de
 - **Card numbers come from the linked repo's README §5 (Results), on its public `main`.** No
   number goes on a card that the README does not state. When a project ships, add its card to
   the matching role group in the same pass, and re-check any card whose README changed.
+- **Keep the README's qualifiers** (synthetic, simulated, one dataset, null result, hypothesis not supported).
+- **The count 44 appears in** the title tags, the intro, the main button, the list heading and the filter
+  buttons, which also carry each group's own count.
+- **Colours, text sizes, gaps and radius are named once** at the top of `css/style.css`. Use the names. Each strong
+  colour means one group: blue data science, plum AI, green data engineering, yellow analytics.

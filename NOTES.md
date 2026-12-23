@@ -170,6 +170,27 @@ Keep it rough. Rough is the point.
 - **Checks:** html-validate clean; at 375 px no sideways scroll and no console errors. Lighthouse was not run locally;
   hosted CI runs it on push.
 
+### 2026-12-23 — redesign: colour tiles, a real map, plain wording
+
+- **Why:** 44 identical cards had no pictures and no starting point, and the page was about 21 phone screens long.
+  Three looks were drawn first (city map, findings, colour tiles); colour tiles was picked, with the map beside the headline.
+- **Map:** drawn from geo-graph's committed OpenStreetMap network. Shortest path at 5 km/h from every street to the nearest
+  mapped hospital, clinic or doctor, coloured 0 to 20 minutes and capped there. It is a picture for this page, not a
+  geo-graph result; its README's numbers come from its own method.
+- **Wording:** all 44 descriptions rewritten in plain language and checked twice: every number against the repo's README, then the
+  meaning by a separate reader. That second pass changed 23 lines, mostly missing qualifiers. Examples from the old
+  cards: the 28.2x lakehouse saving holds only when data arrives out of order (2.5x in order); production-rag's 0.602 to 0.662
+  is against the basic hybrid, and tuned fusion alone reaches 0.658; async-jobs' 10.0 s is an estimate.
+- **Demo answer:** a real reply from the live production-rag demo, cropped to its text. It took 194 s on the free
+  model (125 s in an earlier try), so the tile says answers can take minutes.
+- **Broke:** the first build dropped the PyPI and model-weights links, and its focus ring was invisible on the main button.
+  Both came up in review and are fixed.
+- **Checks:** no sideways scroll at 320, 375, 768, 1024, 1280 and 1440 px; lowest text contrast 5.34:1 in both themes; keyboard,
+  filter, theme and no-script behaviour tested in Chrome. No real phone was used, and Safari and Firefox were not tested.
+- **CI replay** (`node:22-bookworm`, fresh clone of `94836e0`, reports written to disk): validate clean, Lighthouse 100 / 100 /
+  100 / 100 on all three runs. On this Windows PC a freshly started headless Chrome scored about 70 for performance
+  (long unattributed tasks, smaller without rounded corners), so the Linux figure is the one to compare with CI.
+
 ---
 
 ## Rejected approaches

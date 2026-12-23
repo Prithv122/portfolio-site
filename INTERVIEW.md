@@ -14,11 +14,11 @@ so nothing but the actual site is publicly served. Two GitHub Actions workflows 
 push to `main`: `ci.yml` runs `html-validate` for structural correctness, then Lighthouse CI
 against the built `public/` directory, asserting Performance/Accessibility/Best
 Practices/SEO all ≥95 — a failing score fails the build, it's not just a number I glance at.
-`deploy.yml` runs `actions/deploy-pages` to publish to GitHub Pages. Content-wise: a header
-with a dark-mode toggle and a jump list, four role sections (data science & ML, AI
-engineering, data engineering, analytics & Python) holding 35 project cards in CSS Grids (one
-per shipped repo, each with a real one-line pitch, tech tags, and a measured stat copied from
-that repo's own README), and a footer with contact links.
+`deploy.yml` runs `actions/deploy-pages` to publish to GitHub Pages. Content-wise: a headline beside
+a real map from my geo-graph project, six more project tiles, then all 44 projects in four role
+groups with a filter. The filter and the theme button are the only script; without it every project
+is still listed. Each project has a plain description, a measured result from its own README and
+the tools it uses.
 
 ### Q2. Why did you choose ___ over ___?
 
@@ -38,7 +38,7 @@ means manually writing a new `<article>` block with the pitch, tags, and stats b
 fine at 6 projects, tedious at 20, and actively error-prone at 47 — the exact point where a
 copy-paste mistake would let a stale metric sit in a card unnoticed. If I were scaling this,
 the cards would be generated from a single JSON/YAML source of truth instead. At 35 cards
-(the October 2026 refresh) I kept it hand-written, to keep the no-build rule, and paid for that
+(the October 2026 refresh), and again at 44, I kept it hand-written, to keep the no-build rule, and paid for that
 by checking every stats line against its repo's README one by one — which caught one stale
 number from the first version (`pytemplate`'s card said 98% coverage; its README says 100% of
 branches).
@@ -57,22 +57,17 @@ intended.
 
 ### Q5. What's a design decision here you'd defend under pushback?
 
-_A:_ Theming with CSS custom properties plus a `prefers-color-scheme` media query as the
-default, with JavaScript only writing a `data-theme` override to `localStorage` when a visitor
-explicitly picks something different from their system setting. The alternative — JS deciding
-and applying the theme on every load — is more "obviously correct" to a lot of people, but it
-means the page has no correct appearance until JS runs, which is worse for the common case (a
-visitor with no stored preference, i.e. everyone on their first visit) to make the uncommon
-case (an explicit override) marginally simpler to reason about. The one real cost I accepted:
-a visitor who explicitly chose the opposite of their system theme can see a brief flash of the
-system theme before JS applies their override, since there's no build step to inline a
-blocking script. For a personal portfolio page, that's a fair trade.
+_A:_ Showing seven projects first instead of all 44 equally. The first design was 44 identical
+cards, which was fair to every project and useless to a visitor: nothing said where to start, and on
+a phone it was about 21 screens long. I chose results that are quick to understand, kept their
+qualifiers on the tile ("synthetic data", "simulated"), and left the full list below with a filter.
+The cost is that the choice of seven is my judgement, and it needs revisiting as projects ship.
 
 ---
 
 ## 30-second pitch
 
-35 other repos are shipped and tested, but a resume linking to that many separate GitHub URLs
+44 projects are shipped and tested, but a resume linking to that many separate GitHub URLs
 asks the reader to do all the work of tying them together. I built a single hub page —
 vanilla HTML/CSS/JS, no framework — with real pitches and real measured numbers pulled from
 each repo, dark mode that respects system preference by default, and a CI pipeline that
