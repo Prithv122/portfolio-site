@@ -779,7 +779,9 @@ button:hover {
   padding-bottom: 3rem;
 }
 
+/* Dense: with two columns, a small tile fills the space beside the first one. */
 .picks {
+  grid-auto-flow: dense;
   margin-bottom: var(--gap);
 }
 
