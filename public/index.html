@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prithvi M: data science and AI projects</title>
-  <meta name="description" content="44 finished projects in data science, AI engineering, data engineering and analytics, each with its measured result." />
+  <title>Prithvi M: AI and data science projects</title>
+  <meta name="description" content="44 finished projects in AI engineering, data science, data engineering and analytics, each with its measured result." />
   <link rel="canonical" href="https://prithv122.github.io/portfolio-site/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://prithv122.github.io/portfolio-site/" />
-  <meta property="og:title" content="Prithvi M: data science and AI projects" />
-  <meta property="og:description" content="44 finished projects in data science, AI engineering, data engineering and analytics, each with its measured result." />
+  <meta property="og:title" content="Prithvi M: AI and data science projects" />
+  <meta property="og:description" content="44 finished projects in AI engineering, data science, data engineering and analytics, each with its measured result." />
   <meta property="og:image" content="https://prithv122.github.io/portfolio-site/img/share.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -51,7 +51,7 @@
         <div class="tile wide intro">
           <h1><span class="marker">I build data and AI projects, then test whether they really work.</span></h1>
           <p>
-            44 finished projects in data science, AI engineering, data engineering and analytics.
+            44 finished projects in AI engineering, data science, data engineering and analytics.
             Each one shows what I measured, including when the idea failed.
           </p>
           <div class="actions">
@@ -64,8 +64,8 @@
           <p class="lead">Every number comes from the project&rsquo;s own README, with the method beside it. Live demos run on free hosting, so some take a minute to wake up.</p>
           <div class="filter" role="group" aria-label="Show projects by area" hidden>
             <button type="button" value="all" aria-pressed="true">All 44</button>
-          <button type="button" value="data-science" aria-pressed="false">Data science 6</button>
           <button type="button" value="ai-engineering" aria-pressed="false">AI engineering 13</button>
+          <button type="button" value="data-science" aria-pressed="false">Data science 6</button>
           <button type="button" value="data-engineering" aria-pressed="false">Data engineering 8</button>
           <button type="button" value="analytics-python" aria-pressed="false">Analytics and Python 17</button>
           </div>
@@ -109,30 +109,6 @@
 
       <section class="all" aria-labelledby="projects">
       <div class="tiles picks">
-        <article class="tile science">
-          <div class="face">
-            <p class="project" aria-hidden="true">ab-testing-kit</p>
-            <h2><span class="sr">ab-testing-kit: </span><span class="number">24.7%</span> false alarms, not the 5% promised</h2>
-            <p>What simulated A/B tests give you if you check 20 times and stop at the first win.</p>
-            <div class="cols" role="img" aria-label="False alarms rise from 5.0% with 1 look to 24.7% with 20 looks"><span style="--h: 20.1%"></span><span style="--h: 33.9%"></span><span style="--h: 43.6%"></span><span style="--h: 56.8%"></span><span style="--h: 77.5%"></span><span class="hi" style="--h: 100.0%"></span></div>
-            <p class="ends" aria-hidden="true"><span>1 look</span><span>20 looks</span></p>
-            <p class="links">
-              <a href="https://github.com/Prithv122/ab-testing-kit">Code<span class="sr"> for ab-testing-kit</span></a>
-              <button class="turn" type="button" hidden>More results<span class="sr"> from ab-testing-kit</span></button>
-            </p>
-          </div>
-          <div class="face back" hidden>
-            <p class="project">ab-testing-kit: what I found</p>
-            <ul class="found">
-              <li>Checking only twice already raises false alarms to 8.4%.</li>
-              <li>When there is a real effect, 20 looks overstated it by 68%.</li>
-              <li>The fix is to share out the 5% across the looks before starting. The total then stays at 5%.</li>
-              <li>Each setting ran 20,000 simulated tests.</li>
-            </ul>
-            <button class="turn" type="button">Back<span class="sr"> to the front of ab-testing-kit</span></button>
-          </div>
-        </article>
-
         <article class="tile ai">
           <div class="face">
             <p class="project" aria-hidden="true">doc-intelligence</p>
@@ -164,6 +140,61 @@
           </div>
         </article>
 
+        <article class="tile science">
+          <div class="face">
+            <p class="project" aria-hidden="true">ab-testing-kit</p>
+            <h2><span class="sr">ab-testing-kit: </span><span class="number">24.7%</span> false alarms, not the 5% promised</h2>
+            <p>What simulated A/B tests give you if you check 20 times and stop at the first win.</p>
+            <div class="cols" role="img" aria-label="False alarms rise from 5.0% with 1 look to 24.7% with 20 looks"><span style="--h: 20.1%"></span><span style="--h: 33.9%"></span><span style="--h: 43.6%"></span><span style="--h: 56.8%"></span><span style="--h: 77.5%"></span><span class="hi" style="--h: 100.0%"></span></div>
+            <p class="ends" aria-hidden="true"><span>1 look</span><span>20 looks</span></p>
+            <p class="links">
+              <a href="https://github.com/Prithv122/ab-testing-kit">Code<span class="sr"> for ab-testing-kit</span></a>
+              <button class="turn" type="button" hidden>More results<span class="sr"> from ab-testing-kit</span></button>
+            </p>
+          </div>
+          <div class="face back" hidden>
+            <p class="project">ab-testing-kit: what I found</p>
+            <ul class="found">
+              <li>Checking only twice already raises false alarms to 8.4%.</li>
+              <li>When there is a real effect, 20 looks overstated it by 68%.</li>
+              <li>The fix is to share out the 5% across the looks before starting. The total then stays at 5%.</li>
+              <li>Each setting ran 20,000 simulated tests.</li>
+            </ul>
+            <button class="turn" type="button">Back<span class="sr"> to the front of ab-testing-kit</span></button>
+          </div>
+        </article>
+
+        <article class="tile wide">
+          <div class="face">
+            <p class="project" aria-hidden="true">production-rag</p>
+            <h2><span class="sr">production-rag: </span>Answers about technical docs, with links to the sources</h2>
+            <p>It searches 22,789 passages from the DuckDB, dbt and Dagster docs, answers with numbered sources, and refuses when it can’t find support.</p>
+            <p class="chart-title">Search quality on 184 test questions (nDCG@10)</p>
+            <dl class="hbars">
+              <div style="--w: 60.2%"><dt>Basic hybrid</dt><dd>0.602</dd></div>
+              <div style="--w: 65.8%"><dt>Tuned fusion</dt><dd>0.658</dd></div>
+              <div style="--w: 66.2%"><dt>Reranked</dt><dd>0.662</dd></div>
+            </dl>
+            <p class="links">
+              <a href="https://production-rag-385330416945.asia-south1.run.app">Live demo<span class="sr"> of production-rag</span></a>
+              <a href="https://github.com/Prithv122/production-rag">Code<span class="sr"> for production-rag</span></a>
+              <button class="turn" type="button" hidden>More results<span class="sr"> from production-rag</span></button>
+            </p>
+            <div class="shot">
+              <img src="img/production-rag.webp" width="1072" height="306" loading="lazy" alt="An answer from the demo about dbt incremental models, with numbered links to its sources." />
+            </div>
+          </div>
+          <div class="face back" hidden>
+            <p class="project">production-rag: what I found</p>
+            <ul class="found">
+              <li>Combining keyword and meaning search with tuned weights lifted search quality from 0.602 to 0.658.</li>
+              <li>Reranking adds 0.004 over tuned fusion and takes 87 times as long, so the demo leaves it off.</li>
+              <li>All 141 citation markers pointed to a real passage.</li>
+              <li>The demo runs on a free model, so an answer can take a few minutes.</li>
+            </ul>
+            <button class="turn" type="button">Back<span class="sr"> to the front of production-rag</span></button>
+          </div>
+        </article>
         <article class="tile wide">
           <div class="face">
             <p class="project" aria-hidden="true">cohort-funnel</p>
@@ -230,37 +261,6 @@
           </div>
         </article>
 
-        <article class="tile wide">
-          <div class="face">
-            <p class="project" aria-hidden="true">production-rag</p>
-            <h2><span class="sr">production-rag: </span>Answers about technical docs, with links to the sources</h2>
-            <p>It searches 22,789 passages from the DuckDB, dbt and Dagster docs, answers with numbered sources, and refuses when it can’t find support.</p>
-            <p class="chart-title">Search quality on 184 test questions (nDCG@10)</p>
-            <dl class="hbars">
-              <div style="--w: 60.2%"><dt>Basic hybrid</dt><dd>0.602</dd></div>
-              <div style="--w: 65.8%"><dt>Tuned fusion</dt><dd>0.658</dd></div>
-              <div style="--w: 66.2%"><dt>Reranked</dt><dd>0.662</dd></div>
-            </dl>
-            <p class="links">
-              <a href="https://production-rag-385330416945.asia-south1.run.app">Live demo<span class="sr"> of production-rag</span></a>
-              <a href="https://github.com/Prithv122/production-rag">Code<span class="sr"> for production-rag</span></a>
-              <button class="turn" type="button" hidden>More results<span class="sr"> from production-rag</span></button>
-            </p>
-            <div class="shot">
-              <img src="img/production-rag.webp" width="1072" height="306" loading="lazy" alt="An answer from the demo about dbt incremental models, with numbered links to its sources." />
-            </div>
-          </div>
-          <div class="face back" hidden>
-            <p class="project">production-rag: what I found</p>
-            <ul class="found">
-              <li>Combining keyword and meaning search with tuned weights lifted search quality from 0.602 to 0.658.</li>
-              <li>Reranking adds 0.004 over tuned fusion and takes 87 times as long, so the demo leaves it off.</li>
-              <li>All 141 citation markers pointed to a real passage.</li>
-              <li>The demo runs on a free model, so an answer can take a few minutes.</li>
-            </ul>
-            <button class="turn" type="button">Back<span class="sr"> to the front of production-rag</span></button>
-          </div>
-        </article>
 
         <article class="tile analytics">
           <div class="face">
@@ -315,78 +315,6 @@
 
       </div>
 
-
-        <section class="group" id="data-science" aria-labelledby="data-science-title">
-          <h3 id="data-science-title">Data science</h3>
-          <ul>
-            <li class="glass" data-preview="ab-testing-kit">
-              <h4><a href="https://github.com/Prithv122/ab-testing-kit">ab-testing-kit</a></h4>
-              <p class="stat"><strong>24.7%</strong> false alarms after 20 looks, simulated</p>
-              <p>Plans and analyses A/B tests, and measures every error rate by simulation.</p>
-              <p class="result">In simulated tests, checking 20 times and stopping at the first win turned a 5% false-alarm rate into 24.7%.</p>
-              <p class="tech">Python, experiment design, statistics</p>
-              <p class="links">
-                <a href="https://github.com/Prithv122/ab-testing-kit">Code<span class="sr"> for ab-testing-kit</span></a>
-                <button class="peek" type="button" hidden>Preview<span class="sr"> ab-testing-kit</span></button>
-              </p>
-            </li>
-            <li class="glass" data-preview="causal-uplift">
-              <h4><a href="https://github.com/Prithv122/causal-uplift">causal-uplift</a></h4>
-              <p class="stat"><strong>0.877</strong> Qini score, against 0.480</p>
-              <p>Finds which customers an offer really changes, with four learners I wrote myself.</p>
-              <p class="result">On synthetic data with random offers, the X-learner scored 0.877 (Qini) against 0.480 for the usual response model. Two of three hypotheses were not supported.</p>
-              <p class="tech">Causal inference, uplift modelling, LightGBM</p>
-              <p class="links">
-                <a href="https://github.com/Prithv122/causal-uplift">Code<span class="sr"> for causal-uplift</span></a>
-                <button class="peek" type="button" hidden>Preview<span class="sr"> causal-uplift</span></button>
-              </p>
-            </li>
-            <li class="glass" data-preview="hier-forecasting">
-              <h4><a href="https://github.com/Prithv122/hier-forecasting">hier-forecasting</a></h4>
-              <p class="stat"><strong>9% worse</strong> national error after reconciling</p>
-              <p>Tests whether making regional and national forecasts add up also makes them more accurate.</p>
-              <p class="result">On one dataset, no: the national error got 9% worse and regions improved by under 1% (MinT-shrink, 12 origins).</p>
-              <p class="tech">Forecasting, statsforecast, LightGBM</p>
-              <p class="links">
-                <a href="https://github.com/Prithv122/hier-forecasting">Code<span class="sr"> for hier-forecasting</span></a>
-                <button class="peek" type="button" hidden>Preview<span class="sr"> hier-forecasting</span></button>
-              </p>
-            </li>
-            <li class="glass" data-preview="fraud-calibrated">
-              <h4><a href="https://github.com/Prithv122/fraud-calibrated">fraud-calibrated</a></h4>
-              <p class="stat"><strong>4.85%</strong> cheaper than one cut-off</p>
-              <p>Predicts credit default and sets each customer&rsquo;s cut-off by expected cost.</p>
-              <p class="result">Under assumed costs, 4.85% cheaper than the best single cut-off. Calibration error fell from 0.1600 to 0.0237.</p>
-              <p class="tech">LightGBM, calibration, SHAP</p>
-              <p class="links">
-                <a href="https://github.com/Prithv122/fraud-calibrated">Code<span class="sr"> for fraud-calibrated</span></a>
-                <button class="peek" type="button" hidden>Preview<span class="sr"> fraud-calibrated</span></button>
-              </p>
-            </li>
-            <li class="glass" data-preview="recsys-ranking">
-              <h4><a href="https://github.com/Prithv122/recsys-ranking">recsys-ranking</a></h4>
-              <p class="stat"><strong>5 of 15</strong> model comparisons reversed</p>
-              <p>Compares six film recommenders, and a common shortcut for scoring them.</p>
-              <p class="result">On one dataset, scoring with popularity-weighted samples changed the winner: 5 of 15 model comparisons strongly reversed.</p>
-              <p class="tech">Recommender systems, ranking metrics, Streamlit</p>
-              <p class="links">
-                <a href="https://github.com/Prithv122/recsys-ranking">Code<span class="sr"> for recsys-ranking</span></a>
-                <button class="peek" type="button" hidden>Preview<span class="sr"> recsys-ranking</span></button>
-              </p>
-            </li>
-            <li class="glass" data-preview="mlops-pipeline">
-              <h4><a href="https://github.com/Prithv122/mlops-pipeline">mlops-pipeline</a></h4>
-              <p class="stat"><strong>1 in 200</strong> clean windows gave a false incident</p>
-              <p>Trains, serves and monitors a credit model, then ranks which column most likely broke.</p>
-              <p class="result">On synthetic faults it beat the simple baseline by 0.050 and failed its 0.15 target. 1 false incident in 200 clean windows.</p>
-              <p class="tech">MLflow, FastAPI, DVC</p>
-              <p class="links">
-                <a href="https://github.com/Prithv122/mlops-pipeline">Code<span class="sr"> for mlops-pipeline</span></a>
-                <button class="peek" type="button" hidden>Preview<span class="sr"> mlops-pipeline</span></button>
-              </p>
-            </li>
-          </ul>
-        </section>
 
         <section class="group" id="ai-engineering" aria-labelledby="ai-engineering-title">
           <h3 id="ai-engineering-title">AI engineering</h3>
@@ -534,6 +462,78 @@
               <p class="links">
                 <a href="https://github.com/Prithv122/doc-scanner-ocr">Code<span class="sr"> for doc-scanner-ocr</span></a>
                 <button class="peek" type="button" hidden>Preview<span class="sr"> doc-scanner-ocr</span></button>
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="group" id="data-science" aria-labelledby="data-science-title">
+          <h3 id="data-science-title">Data science</h3>
+          <ul>
+            <li class="glass" data-preview="ab-testing-kit">
+              <h4><a href="https://github.com/Prithv122/ab-testing-kit">ab-testing-kit</a></h4>
+              <p class="stat"><strong>24.7%</strong> false alarms after 20 looks, simulated</p>
+              <p>Plans and analyses A/B tests, and measures every error rate by simulation.</p>
+              <p class="result">In simulated tests, checking 20 times and stopping at the first win turned a 5% false-alarm rate into 24.7%.</p>
+              <p class="tech">Python, experiment design, statistics</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/ab-testing-kit">Code<span class="sr"> for ab-testing-kit</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> ab-testing-kit</span></button>
+              </p>
+            </li>
+            <li class="glass" data-preview="causal-uplift">
+              <h4><a href="https://github.com/Prithv122/causal-uplift">causal-uplift</a></h4>
+              <p class="stat"><strong>0.877</strong> Qini score, against 0.480</p>
+              <p>Finds which customers an offer really changes, with four learners I wrote myself.</p>
+              <p class="result">On synthetic data with random offers, the X-learner scored 0.877 (Qini) against 0.480 for the usual response model. Two of three hypotheses were not supported.</p>
+              <p class="tech">Causal inference, uplift modelling, LightGBM</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/causal-uplift">Code<span class="sr"> for causal-uplift</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> causal-uplift</span></button>
+              </p>
+            </li>
+            <li class="glass" data-preview="hier-forecasting">
+              <h4><a href="https://github.com/Prithv122/hier-forecasting">hier-forecasting</a></h4>
+              <p class="stat"><strong>9% worse</strong> national error after reconciling</p>
+              <p>Tests whether making regional and national forecasts add up also makes them more accurate.</p>
+              <p class="result">On one dataset, no: the national error got 9% worse and regions improved by under 1% (MinT-shrink, 12 origins).</p>
+              <p class="tech">Forecasting, statsforecast, LightGBM</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/hier-forecasting">Code<span class="sr"> for hier-forecasting</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> hier-forecasting</span></button>
+              </p>
+            </li>
+            <li class="glass" data-preview="fraud-calibrated">
+              <h4><a href="https://github.com/Prithv122/fraud-calibrated">fraud-calibrated</a></h4>
+              <p class="stat"><strong>4.85%</strong> cheaper than one cut-off</p>
+              <p>Predicts credit default and sets each customer&rsquo;s cut-off by expected cost.</p>
+              <p class="result">Under assumed costs, 4.85% cheaper than the best single cut-off. Calibration error fell from 0.1600 to 0.0237.</p>
+              <p class="tech">LightGBM, calibration, SHAP</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/fraud-calibrated">Code<span class="sr"> for fraud-calibrated</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> fraud-calibrated</span></button>
+              </p>
+            </li>
+            <li class="glass" data-preview="recsys-ranking">
+              <h4><a href="https://github.com/Prithv122/recsys-ranking">recsys-ranking</a></h4>
+              <p class="stat"><strong>5 of 15</strong> model comparisons reversed</p>
+              <p>Compares six film recommenders, and a common shortcut for scoring them.</p>
+              <p class="result">On one dataset, scoring with popularity-weighted samples changed the winner: 5 of 15 model comparisons strongly reversed.</p>
+              <p class="tech">Recommender systems, ranking metrics, Streamlit</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/recsys-ranking">Code<span class="sr"> for recsys-ranking</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> recsys-ranking</span></button>
+              </p>
+            </li>
+            <li class="glass" data-preview="mlops-pipeline">
+              <h4><a href="https://github.com/Prithv122/mlops-pipeline">mlops-pipeline</a></h4>
+              <p class="stat"><strong>1 in 200</strong> clean windows gave a false incident</p>
+              <p>Trains, serves and monitors a credit model, then ranks which column most likely broke.</p>
+              <p class="result">On synthetic faults it beat the simple baseline by 0.050 and failed its 0.15 target. 1 false incident in 200 clean windows.</p>
+              <p class="tech">MLflow, FastAPI, DVC</p>
+              <p class="links">
+                <a href="https://github.com/Prithv122/mlops-pipeline">Code<span class="sr"> for mlops-pipeline</span></a>
+                <button class="peek" type="button" hidden>Preview<span class="sr"> mlops-pipeline</span></button>
               </p>
             </li>
           </ul>

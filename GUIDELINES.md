@@ -10,7 +10,7 @@ and npm-based CI tooling only (no runtime dependency, no build step).
 
 The portfolio hub — semantic HTML, CSS Grid/Flexbox, dark mode, a11y, Lighthouse 95+, deployed
 to GitHub Pages. Seven tiles show selected results; a filterable list links every shipped repo, grouped into the four
-target roles (data science & ML, AI engineering, data engineering, analytics & Python development).
+target roles, AI first (AI engineering, data science & ML, data engineering, analytics & Python development).
 
 ## Stack
 
