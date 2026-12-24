@@ -201,6 +201,9 @@ Keep it rough. Rough is the point.
 - **Broke:** `display: flex` on the cards overrode `hidden`, so phones showed all 44 instead of four a group. Fixed.
 - **Checks:** container replay of CI gave 97 to 100 for performance, 100 accessibility, 96 best practices, 100 SEO. The four points were a
   placeholder image with the wrong shape, since fixed (100 locally). Lowest text contrast 4.52:1. Chrome only; no real phone, Safari or Firefox.
+- **The list's heading and area buttons moved up**, right under the introduction, because a visitor had to scroll past seven tiles to find
+  them. Choosing an area hides the picked tiles, so its projects appear directly under the buttons. In the page order the buttons come before
+  the map, which puts them above it on phones; wide screens place the map beside the introduction.
 
 ---
 

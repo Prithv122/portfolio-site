@@ -30,7 +30,11 @@
   var buttons = filter.querySelectorAll("button");
   var groups = document.querySelectorAll(".group");
 
+  var picks = document.querySelector(".picks");
+
   function show(id) {
+    // The picked results repeat projects from the list, so one area shows its own list only.
+    picks.hidden = id !== "all";
     groups.forEach(function (group) {
       group.hidden = id !== "all" && group.id !== id;
     });
