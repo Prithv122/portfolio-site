@@ -31,7 +31,12 @@
   --glass: linear-gradient(155deg, rgb(255 255 255 / 74%), rgb(255 255 255 / 40%));
   --glass-edge: rgb(255 255 255 / 90%);
   --glass-shade: rgb(22 32 44 / 14%);
-  --sheen: rgb(255 255 255 / 85%);
+
+  /* Hover: light mode mixes in the box's own colour, dark mode adds light. */
+  --glow: rgb(255 255 255 / 70%);
+  --glow-tint: 20%;
+  --edge-on: rgb(255 255 255);
+  --edge-tint: 75%;
 
   --text-small: 0.9375rem;
   --text-body: 1.0625rem;
@@ -65,7 +70,10 @@
   --glass: linear-gradient(155deg, rgb(255 255 255 / 13%), rgb(255 255 255 / 5%));
   --glass-edge: rgb(255 255 255 / 20%);
   --glass-shade: rgb(0 0 0 / 45%);
-  --sheen: rgb(255 255 255 / 12%);
+  --glow: rgb(255 255 255 / 12%);
+  --glow-tint: 0%;
+  --edge-on: rgb(255 255 255 / 34%);
+  --edge-tint: 0%;
 }
 
 /* Without the script, follow the system setting. */
@@ -85,7 +93,10 @@
     --glass: linear-gradient(155deg, rgb(255 255 255 / 13%), rgb(255 255 255 / 5%));
     --glass-edge: rgb(255 255 255 / 20%);
     --glass-shade: rgb(0 0 0 / 45%);
-    --sheen: rgb(255 255 255 / 12%);
+    --glow: rgb(255 255 255 / 12%);
+    --glow-tint: 0%;
+    --edge-on: rgb(255 255 255 / 34%);
+    --edge-tint: 0%;
   }
 }
 
@@ -303,12 +314,50 @@ button {
   cursor: pointer;
 }
 
+/* A switch with both icons: the knob sits on the mode in use. */
 #theme-toggle {
-  padding: 0 1.125rem;
-  background: var(--ink);
-  color: var(--page);
-  font-weight: 500;
-  font-size: var(--text-small);
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem 2.25rem;
+  align-items: center;
+  justify-items: center;
+  padding: 0.25rem;
+  border: 2px solid var(--ink-soft);
+  background: var(--tile);
+  color: var(--ink-soft);
+}
+
+#theme-toggle[hidden] {
+  display: none;
+}
+
+#theme-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0.125rem auto 0.125rem 0.25rem;
+  width: 2.25rem;
+  border-radius: 99px;
+  background: var(--analytics);
+  transition: transform 260ms var(--spring);
+}
+
+#theme-toggle[aria-pressed="true"]::before {
+  transform: translateX(2.25rem);
+}
+
+#theme-toggle svg {
+  position: relative;
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+#theme-toggle[aria-pressed="false"] svg:first-child,
+#theme-toggle[aria-pressed="true"] svg:last-child {
+  color: #16202c;
+}
+
+#theme-toggle:hover {
+  border-color: var(--ink);
 }
 
 /* Tiles */
@@ -343,7 +392,7 @@ button {
   overflow: hidden;
   border-radius: inherit;
   backface-visibility: hidden;
-  transition: transform var(--turn) cubic-bezier(0.3, 0.7, 0.2, 1), box-shadow 260ms ease-out;
+  transition: transform var(--turn) cubic-bezier(0.3, 0.7, 0.2, 1), box-shadow 260ms ease-out, background-color 220ms ease-out;
 }
 
 .back[hidden] {
@@ -385,7 +434,12 @@ button {
   }
 
   .tile:not(.intro):hover .face {
-    box-shadow: 0 1.25rem 2.5rem -1.25rem var(--glass-shade);
+    box-shadow: 0 1.25rem 2.5rem -1.25rem var(--glass-shade), 0 0 0 2px var(--tile-edge, transparent);
+  }
+
+  .ai-wide:hover .face,
+  .analytics-wide:hover .face {
+    background: color-mix(in srgb, var(--tint) 9%, var(--tile));
   }
 }
 
@@ -608,6 +662,27 @@ button:hover {
 .ai,
 .engineering {
   color: #ffffff;
+}
+
+/* On hover a coloured tile gets a ring of its own colour, a plain one takes a wash of its group's. */
+.science {
+  --tile-edge: color-mix(in srgb, var(--science) 55%, var(--page));
+}
+
+.ai,
+.ai-wide {
+  --tint: var(--ai);
+  --tile-edge: color-mix(in srgb, var(--ai) 55%, var(--page));
+}
+
+.engineering {
+  --tile-edge: color-mix(in srgb, var(--engineering) 55%, var(--page));
+}
+
+.analytics,
+.analytics-wide {
+  --tint: var(--analytics);
+  --tile-edge: color-mix(in srgb, var(--analytics) 65%, var(--page));
 }
 
 .science .face {
@@ -920,7 +995,7 @@ button:hover {
   border-radius: 1.125rem;
   background: var(--glass);
   box-shadow: inset 0 1px 0 var(--glass-edge), 0 0.75rem 1.5rem -1rem var(--glass-shade);
-  transition: transform 260ms var(--spring), box-shadow 260ms ease-out;
+  transition: transform 260ms var(--spring), box-shadow 260ms ease-out, border-color 220ms ease-out;
 }
 
 .glass[hidden] {
@@ -933,13 +1008,14 @@ button:hover {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: radial-gradient(14rem circle at var(--mx, 50%) var(--my, 0%), var(--sheen), transparent 70%);
+  background: radial-gradient(14rem circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--tint) var(--glow-tint), var(--glow)), transparent 70%);
   opacity: 0;
   transition: opacity 220ms ease-out;
 }
 
 @media (hover: hover) {
   .glass:hover {
+    border-color: color-mix(in srgb, var(--tint) var(--edge-tint), var(--edge-on));
     transform: translateY(-4px);
     box-shadow: inset 0 1px 0 var(--glass-edge), 0 1.25rem 2rem -1rem var(--glass-shade);
   }
@@ -1185,6 +1261,7 @@ button:hover {
   .glass,
   .face,
   .mark i,
+  #theme-toggle::before,
   #preview {
     transition: none;
   }
@@ -1219,10 +1296,6 @@ button:hover {
 
   .site-header {
     padding-inline: 0.5rem;
-  }
-
-  #theme-toggle {
-    padding-inline: 0.75rem;
   }
 
   .funnel .bar-cell {

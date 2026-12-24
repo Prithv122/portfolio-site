@@ -6,9 +6,9 @@
   var toggle = document.getElementById("theme-toggle");
 
   function label() {
-    var next = root.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
-    toggle.textContent = next;
-    toggle.setAttribute("aria-label", next + " mode");
+    var dark = root.getAttribute("data-theme") === "dark";
+    toggle.setAttribute("aria-pressed", String(dark));
+    toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
   }
 
   label();
