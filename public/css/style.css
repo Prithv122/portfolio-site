@@ -372,6 +372,18 @@ button {
     transform: translateY(-5px) scale(1.012);
   }
 
+  /* A wide tile only lifts: growing it would close the gaps and break the page edge. */
+  .tile.wide:not(.intro):hover {
+    transform: translateY(-5px);
+  }
+
+  @media (max-width: 62rem) {
+    .tile:not(.intro):hover,
+    .tile.wide:not(.intro):hover {
+      transform: translateY(-3px);
+    }
+  }
+
   .tile:not(.intro):hover .face {
     box-shadow: 0 1.25rem 2.5rem -1.25rem var(--glass-shade);
   }
@@ -1075,6 +1087,7 @@ button:hover {
   .map {
     grid-area: auto / 1 / auto / -1;
     min-height: 34rem;
+    margin-bottom: var(--gap);
   }
 
   .group ul {
@@ -1175,6 +1188,7 @@ button:hover {
   }
 
   .tile:not(.intro):hover,
+  .tile.wide:not(.intro):hover,
   .glass:hover {
     transform: none;
   }
