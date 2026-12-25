@@ -112,6 +112,20 @@
   var picture = panel.querySelector("img");
   var caption = panel.querySelector("p");
   var timer;
+  var wanted;
+  var shots = {};
+
+  // One image per project. Sharing one shows the last picture until the next has loaded.
+  function load(name) {
+    if (!shots[name]) {
+      var shot = new Image(picture.width, picture.height);
+      shot.alt = window.PREVIEWS[name][1];
+      shot.src = "img/previews/" + name + ".webp";
+      shot.onerror = function () { delete shots[name]; };
+      shots[name] = shot;
+    }
+    return shots[name];
+  }
 
   function place(anchor) {
     var a = anchor.getBoundingClientRect();
@@ -125,15 +139,23 @@
 
   function preview(card, anchor) {
     var name = card.dataset.preview;
-    picture.src = "img/previews/" + name + ".webp";
-    picture.alt = window.PREVIEWS[name][1];
-    caption.textContent = window.PREVIEWS[name][0];
-    if (!panel.matches(":popover-open")) panel.showPopover();
-    place(anchor);
+    var shot = load(name);
+    wanted = name;
+    // On a slow connection, open with an empty frame instead of seeming not to react.
+    var slow = new Promise(function (done) { setTimeout(done, 400); });
+    Promise.race([shot.decode().catch(function () {}), slow]).then(function () {
+      if (wanted !== name) return;
+      picture.replaceWith(shot);
+      picture = shot;
+      caption.textContent = window.PREVIEWS[name][0];
+      if (!panel.matches(":popover-open")) panel.showPopover();
+      place(anchor);
+    });
   }
 
   function hide() {
     clearTimeout(timer);
+    wanted = null;
     if (panel.matches(":popover-open")) panel.hidePopover();
   }
 
@@ -143,6 +165,9 @@
       var link = card.querySelector("h4 a");
       var button = card.querySelector(".peek");
       button.hidden = false;
+      ["pointerenter", "focusin"].forEach(function (type) {
+        card.addEventListener(type, function () { load(card.dataset.preview); });
+      });
       button.addEventListener("click", function () { preview(card, button); });
       link.addEventListener("pointerenter", function (event) {
         if (event.pointerType !== "mouse") return;
