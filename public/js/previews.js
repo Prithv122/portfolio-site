@@ -120,6 +120,10 @@ window.PREVIEWS = {
     "Orange: places a circle wrongly counts as walkable.",
     "Map of one city centre: green cells are within a 15-minute walk of care, orange cells only look reachable with a straight-line circle."
   ],
+  "complaint-rankings": [
+    "New York car insurers, 15 years: few neighbours clearly differ.",
+    "Bar chart: of 2,287 pairs of neighbouring ranks, 12 could be told apart."
+  ],
   "messy-data-eda": [
     "Synthetic data: cleaning changes which payment method leads.",
     "Bar chart: the raw top spelling was paypal with 709 orders; after cleaning, cash on delivery leads with 2,070."

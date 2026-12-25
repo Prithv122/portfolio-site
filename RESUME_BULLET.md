@@ -6,7 +6,7 @@ Form: **action → technical specifics → measured outcome.** Numbers or it doe
 
 ## Bullets
 
-- Built and deployed a portfolio site (vanilla HTML5/CSS3/JS, no framework) linking 35
+- Built and deployed a portfolio site (vanilla HTML5/CSS3/JS, no framework) linking 45
   shipped, tested repos grouped by target role, achieving Lighthouse scores of 100/100/100/100 (Performance,
   Accessibility, Best Practices, SEO), enforced as a hard CI gate at ≥95 on every push, not
   just measured once.

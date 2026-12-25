@@ -18,8 +18,8 @@ explains what the projects are, in plain language, before they'll click into any
 ## 2. The data
 
 Not data-driven — the "content" is the project catalog itself (name, one-line pitch, tech stack,
-links) for each shipped repo, hand-written and updated as new projects ship. As of 2026-12-23 that
-is 44 projects in four groups, one per target role, with seven of them shown first as tiles. Every number
+links) for each shipped repo, hand-written and updated as new projects ship. As of 2026-12-25 that
+is 45 projects in four groups, one per target role, with seven of them shown first as tiles. Every number
 comes from the linked repo's own README, never from memory or a progress log, and keeps that README's
 qualifiers (synthetic data, simulated, null result).
 
@@ -48,7 +48,7 @@ flowchart LR
 |---|---|---|---|
 | Scaffold | Hand-built static-site structure (`public/` deploy root + npm dev-only tooling) | The portfolio's default `_template/` (uv + pyproject.toml + pytest) | This project has zero Python; forcing a Python scaffold onto an HTML/CSS/JS site would be dead weight for the sake of consistency. |
 | "Tests" | HTML validation (`html-validate`) + Lighthouse CI gated at ≥95 on all four categories | A JS test framework (Jest/Vitest) with DOM assertions | There's little application logic to unit-test — a dark-mode toggle, a project filter, tiles that turn over and preview pictures. Validity and measured Lighthouse scores are the correctness properties that actually matter for a static site, and they're CI-enforced, not just eyeballed. |
-| Page order | Seven project tiles first, then a filterable list of all 44, AI projects before data ones | 44 equal cards (the first design) | Equal cards gave a visitor no place to start. The tiles show the strongest results; the list still holds everything. |
+| Page order | Seven project tiles first, then a filterable list of all 45, AI projects before data ones | 44 equal cards (the first design) | Equal cards gave a visitor no place to start. The tiles show the strongest results; the list still holds everything. |
 | More results | Each tile turns over to show what I found; each project has a preview picture | Longer tiles, or a page per project | The first view stays short, and the detail is one click away. Both work by keyboard and touch, and the page is complete without script. |
 | Colour | Grey page; four strong colours, one per project group | Colour as decoration | A colour then tells you which group a tile belongs to. |
 | Theming | CSS custom properties, with a short inline script in `<head>` that applies a saved choice before the first paint | Applying the saved choice from the deferred script | No flash of the wrong theme. Without JavaScript the media query still follows the system setting. |

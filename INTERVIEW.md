@@ -15,7 +15,7 @@ push to `main`: `ci.yml` runs `html-validate` for structural correctness, then L
 against the built `public/` directory, asserting Performance/Accessibility/Best
 Practices/SEO all ≥95 — a failing score fails the build, it's not just a number I glance at.
 `deploy.yml` runs `actions/deploy-pages` to publish to GitHub Pages. Content-wise: a headline beside
-a real map from my geo-graph project, six more project tiles, then all 44 projects in four role
+a real map from my geo-graph project, six more project tiles, then all 45 projects in four role
 groups with a filter. Script adds the filter, the theme button, tiles that turn over and preview pictures; without it every project
 is still listed. Each project has a plain description, a measured result from its own README and
 the tools it uses.
@@ -57,7 +57,7 @@ intended.
 
 ### Q5. What's a design decision here you'd defend under pushback?
 
-_A:_ Showing seven projects first instead of all 44 equally. The first design was 44 identical
+_A:_ Showing seven projects first instead of all 45 equally. The first design was 44 identical
 cards, which was fair to every project and useless to a visitor: nothing said where to start, and on
 a phone it was about 21 screens long. I chose results that are quick to understand, kept their
 qualifiers on the tile ("synthetic data", "simulated"), and left the full list below with a filter.
@@ -67,7 +67,7 @@ The cost is that the choice of seven is my judgement, and it needs revisiting as
 
 ## 30-second pitch
 
-44 projects are shipped and tested, but a resume linking to that many separate GitHub URLs
+45 projects are shipped and tested, but a resume linking to that many separate GitHub URLs
 asks the reader to do all the work of tying them together. I built a single hub page —
 vanilla HTML/CSS/JS, no framework — with real pitches and real measured numbers pulled from
 each repo, dark mode that respects system preference by default, and a CI pipeline that
